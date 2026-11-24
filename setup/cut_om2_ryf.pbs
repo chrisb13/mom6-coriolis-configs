@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -P g40
+#PBS -q normalsr
+#PBS -l ncpus=104,mem=500GB,walltime=03:00:00,jobfs=100GB
+#PBS -l storage=gdata/tm70+gdata/ik11+gdata/cj50+gdata/xp65+gdata/vk83
+#PBS -l wd
+#PBS -N tas_cut_ryf
+#PBS -j oe
+#PBS -o /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/logs/cut_om2_ryf.log
+# Step 1 (RYF): cut one OM2-01 RYF9091 year of IC/OBC (notebooks/01b_cut_om2_ryf.ipynb), written with Claude Code.
+set -eu
+T=/g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman
+module use /g/data/xp65/public/modules
+module load conda/analysis3-26.10
+export PYTHONPATH=$T/venv-rmom6/lib/python3.12/site-packages   # regional-mom6 1.0.4 (pip) on top of analysis3-26.10
+export ESMFMKFILE=/opt/conda/analysis3-26.10/lib/esmf.mk
+export TMPDIR=$PBS_JOBFS JUPYTER_DATA_DIR=$PBS_JOBFS/jupyter
+cd $T
+python -m papermill -k python3 notebooks/01b_cut_om2_ryf.ipynb notebooks/executed/01b_cut_om2_ryf${TAG:-}.ipynb -p n_workers 24 ${PARAMS:-}

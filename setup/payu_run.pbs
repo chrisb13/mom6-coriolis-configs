@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -P g40
+#PBS -q copyq
+#PBS -l ncpus=1,mem=8GB,walltime=00:45:00
+#PBS -l storage=gdata/tm70+gdata/vk83+gdata/qv56+gdata/av17
+#PBS -N tas_payu
+#PBS -j oe
+# Submit a Tasman rOM3 run with payu (payu cannot run inside the Claude session's container).
+# Usage: qsub -v EXPT=tasman-10th,NRUNS=1 -o logs/payu_<expt>.log pbs/payu_run.pbs   (written with Claude Code)
+set -eu
+T=/g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman
+cd $T/rundirs/$EXPT
+module use /g/data/vk83/modules
+module load payu/1.3.6_1 2>/dev/null || module load payu
+payu --version || true
+payu sweep > /dev/null 2>&1 || true
+payu setup
+payu sweep
+payu run -n ${NRUNS:-1}
+echo "submitted at $(date)"
