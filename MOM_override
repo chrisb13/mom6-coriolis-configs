@@ -3,13 +3,63 @@
 ! defining your experiment here, rather than in MOM_input. 
 ! Note that if a variable is overriden twice, MOM6 will throw a fatal error.
 ! === User added overrides below ===
+! === Physics matched to ACCESS-OM3 (notebook 03) ===
+! from access-om3-configs dev8 (b1e78f0) docs/MOM_parameter_doc.short + decisions above
+#override USE_NEUTRAL_DIFFUSION = True
+#override USE_STORED_SLOPES = True
+#override USE_VARIABLE_MIXING = True
+#override RESOLN_SCALED_KH = True
+#override RESOLN_SCALED_KHTH = True
+#override KH_RES_FN_POWER = 3
+#override KH_SIN_LAT = 2000.0
+#override KHTH_USE_EBT_STRUCT = True
+#override KHTH_USE_FGNV_STREAMFUNCTION = True
+#override FGNV_FILTER_SCALE = 0.1
+#override SIMPLE_TKE_TO_KD = True
+#override BBL_EFFIC = 0.01
+#override KV = 0.0
+#override MAXTRUNC = 10000
+#override DTBT_RESET_PERIOD = 0.0
+#override FRAZIL = True
+#override BAD_VAL_SSH_MAX = 50.0
+#override BAD_VAL_SSS_MAX = 75.0
+#override BAD_VAL_SST_MAX = 55.0
+#override BAD_VAL_SST_MIN = -3.0
+#override INT_TIDE_DISSIPATION = True
+#override INT_TIDE_PROFILE = "POLZIN_09"
+#override INT_TIDE_DECAY_SCALE = 300.3003003003003
+#override KAPPA_ITIDES = 6.28319E-04
+#override KAPPA_H2_FACTOR = 0.84
+#override TKE_ITIDE_MAX = 0.1
+#override READ_TIDEAMP = True
+#override RESTORE_SALINITY = True
+#override SRESTORE_AS_SFLUX = True
+#override FLUXCONST = 0.11
+#override MAX_DELTA_SRESTORE = 0.5
+#override ADJUST_NET_SRESTORE_BY_SCALING = True
+#override VAR_PEN_SW = True
+#override PEN_SW_NBANDS = 3
+#override CHL_VARNAME = "CHL"
+#override TIDEAMP_FILE = "tideamp.nc"
+#override H2_FILE = "bottom_roughness.nc"
+#override SALT_RESTORE_FILE = "salt_sfc_restore.nc"
+#override SALT_RESTORE_VARIABLE = "salt"
+#override ADJUST_NET_FRESH_WATER_TO_ZERO = False
+#override CHL_FILE = "chl.nc"
+#override DT = 600.0
+#override DT_THERM = 3600.0
+#override DT_TRACER_ADVECT = 1200.0
+#override KD = 8e-06
+! === End physics matched to ACCESS-OM3 ===
+#override CFL_TRUNCATE_START = 0.2
 
 
 ! === Settings added with regional-mom6 below ===
 #override MINIMUM_DEPTH = 10.0 
+#override MAXIMUM_DEPTH = 6000.0 
 #override NK = 75 
-#override NIGLOBAL = 70 
-#override NJGLOBAL = 125 
+#override NIGLOBAL = 350 
+#override NJGLOBAL = 286 
 #override AUTO_MASKTABLE = True 
 #override OBC_NUMBER_OF_SEGMENTS = 4 
 #override OBC_FREESLIP_VORTICITY = False 
