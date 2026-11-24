@@ -134,15 +134,23 @@ def write(ds, name):
     ds.to_netcdf(input_dir / name, unlimited_dims=[d for d in ["time"] if d in ds.dims])
     print("wrote", input_dir / name)
 
-coords = {"lon": (("ny", "nx"), tlon), "lat": (("ny", "nx"), tlat)}
+# FMS time_interp_external needs 1D axes tagged X/Y/T (a first 1/4 run stopped with "couldnt recognize axis atts").
+# The regional grid is rectilinear (even spacing), so the T-point longitudes/latitudes are exact 1D axes.
+assert np.allclose(tlon, tlon[0][None, :]) and np.allclose(tlat, tlat[:, 0][:, None]), "grid not rectilinear"
+lon1, lat1 = tlon[0], tlat[:, 0]
+coords = {"lon": ("lon", lon1, {"units": "degrees_east", "axis": "X", "cartesian_axis": "X"}),
+          "lat": ("lat", lat1, {"units": "degrees_north", "axis": "Y", "cartesian_axis": "Y"})}
+def taxis(t):
+    a = dict(t.attrs); a.update(axis="T", cartesian_axis="T")
+    return ("time", t.values, a)
 if include_itides:
     f = om3_input("tideamp.nc"); src = xr.open_dataset(f)
     v = nearest(src.lon.values, src.lat.values, src.tideamp.isel(time=0).values)
-    write(xr.Dataset({"tideamp": (("time", "ny", "nx"), v[None].astype("f4"), src.tideamp.attrs)},
-                     coords={**coords, "time": src.time.values}), "tideamp.nc")
+    write(xr.Dataset({"tideamp": (("time", "lat", "lon"), v[None].astype("f4"), src.tideamp.attrs)},
+                     coords={**coords, "time": ("time", src.time.values, {"axis": "T", "cartesian_axis": "T"})}), "tideamp.nc")
     f = om3_input("bottom_roughness.nc"); src = xr.open_dataset(f)
     v = nearest(src.lon.values, src.lat.values, src.h2.values)
-    write(xr.Dataset({"h2": (("ny", "nx"), v, src.h2.attrs)}, coords=coords), "bottom_roughness.nc")
+    write(xr.Dataset({"h2": (("lat", "lon"), v, src.h2.attrs)}, coords=coords), "bottom_roughness.nc")
 if include_salt_restoring:
     import gsw
     f = om3_input("salt_sfc_restore.nc"); src = xr.open_dataset(f, decode_times=False)
@@ -151,16 +159,16 @@ if include_salt_restoring:
                    for t in range(src.sizes["time"])])
     sp = gsw.SP_from_SA(sa, 0.0, tlon[None], tlat[None])    # absolute -> practical salinity at the surface
     print(f"salt restoring: SA mean {np.nanmean(sa):.3f} -> SP mean {np.nanmean(sp):.3f}")
-    write(xr.Dataset({"salt": (("time", "ny", "nx"), sp.astype("f4"),
+    write(xr.Dataset({"salt": (("time", "lat", "lon"), sp.astype("f4"),
                                {"long_name": "practical salinity for surface restoring (from OM3 asalt via gsw)",
                                 "units": "1e-3"})},
-                     coords={**coords, "time": ("time", src.time.values, src.time.attrs)}), "salt_sfc_restore.nc")
+                     coords={**coords, "time": taxis(src.time)}), "salt_sfc_restore.nc")
 if include_chl:
     f = om3_input("chl_globcolour_monthly_clim.nc"); src = xr.open_dataset(f, decode_times=False)
     c = np.stack([nearest(src.lon.values, src.lat.values, np.where(src.CHL.values[t] < 0, np.nan, src.CHL.values[t]))
                   for t in range(src.sizes["time"])])
-    write(xr.Dataset({"CHL": (("time", "ny", "nx"), c.astype("f4"), {"long_name": "chlorophyll-a", "units": "mg m-3"})},
-                     coords={**coords, "time": ("time", src.time.values, src.time.attrs)}), "chl.nc")
+    write(xr.Dataset({"CHL": (("time", "lat", "lon"), c.astype("f4"), {"long_name": "chlorophyll-a", "units": "mg m-3"})},
+                     coords={**coords, "time": taxis(src.time)}), "chl.nc")
 
 # %% [markdown]
 # ## Boundary files: label the cycled year with the model calendar (NO_LEAP)
