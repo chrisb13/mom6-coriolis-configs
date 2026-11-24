@@ -43,23 +43,23 @@ ACCESS-OM3
 
 # daily 3d fields on native
 
-"access-om3.mom6.3d.e.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
-"ocean_model", "e", "e", "access-om3.mom6.3d.e.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"access-om3.mom6.3d.e.1mon.mean.%4yr-%2mo", 1, "months", 1, "days", "time", 1, "months"
+"ocean_model", "e", "e", "access-om3.mom6.3d.e.1mon.mean.%4yr-%2mo", "all", "average", "none", 2
 
-"access-om3.mom6.3d.thkcello.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
-"ocean_model", "thkcello", "thkcello", "access-om3.mom6.3d.thkcello.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"access-om3.mom6.3d.thkcello.1mon.mean.%4yr-%2mo", 1, "months", 1, "days", "time", 1, "months"
+"ocean_model", "thkcello", "thkcello", "access-om3.mom6.3d.thkcello.1mon.mean.%4yr-%2mo", "all", "average", "none", 2
 
-"access-om3.mom6.3d.thetao.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
-"ocean_model", "thetao", "thetao", "access-om3.mom6.3d.thetao.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"access-om3.mom6.3d.thetao.1mon.mean.%4yr-%2mo", 1, "months", 1, "days", "time", 1, "months"
+"ocean_model", "thetao", "thetao", "access-om3.mom6.3d.thetao.1mon.mean.%4yr-%2mo", "all", "average", "none", 2
 
-"access-om3.mom6.3d.so.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
-"ocean_model", "so", "so", "access-om3.mom6.3d.so.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"access-om3.mom6.3d.so.1mon.mean.%4yr-%2mo", 1, "months", 1, "days", "time", 1, "months"
+"ocean_model", "so", "so", "access-om3.mom6.3d.so.1mon.mean.%4yr-%2mo", "all", "average", "none", 2
 
-"access-om3.mom6.3d.uo.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
-"ocean_model", "uo", "uo", "access-om3.mom6.3d.uo.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"access-om3.mom6.3d.uo.1mon.mean.%4yr-%2mo", 1, "months", 1, "days", "time", 1, "months"
+"ocean_model", "uo", "uo", "access-om3.mom6.3d.uo.1mon.mean.%4yr-%2mo", "all", "average", "none", 2
 
-"access-om3.mom6.3d.vo.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
-"ocean_model", "vo", "vo", "access-om3.mom6.3d.vo.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"access-om3.mom6.3d.vo.1mon.mean.%4yr-%2mo", 1, "months", 1, "days", "time", 1, "months"
+"ocean_model", "vo", "vo", "access-om3.mom6.3d.vo.1mon.mean.%4yr-%2mo", "all", "average", "none", 2
 
 
 # daily surface fields on native
@@ -75,3 +75,6 @@ ACCESS-OM3
 
 "access-om3.mom6.2d.speed.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
 "ocean_model", "speed", "speed", "access-om3.mom6.2d.speed.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"access-om3.mom6.2d.SSU_SSV.1day.mean.%4yr-%2mo", 1, "days", 1, "days", "time", 1, "months"
+"ocean_model", "SSU", "ssu", "access-om3.mom6.2d.SSU_SSV.1day.mean.%4yr-%2mo", "all", "average", "none", 2
+"ocean_model", "SSV", "ssv", "access-om3.mom6.2d.SSU_SSV.1day.mean.%4yr-%2mo", "all", "average", "none", 2

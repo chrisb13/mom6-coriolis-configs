@@ -9,10 +9,10 @@
 # Using payu sync is recommend to copy data from ephemeral scratch space to
 # longer term storage
 sync:
-    enable: False   # set path below and change to true
-    base_path: null # Set to location on /g/data (e.g. /g/data/PROJECT/USER/)
-    restarts: True
-    exclude_uncollated: False
+    enable: false   # set path below and change to true
+    base_path:      # Set to location on /g/data (e.g. /g/data/PROJECT/USER/)
+    restarts: true
+    exclude_uncollated: false
 
 # Model software version
 modules:
@@ -22,22 +22,18 @@ modules:
         - access-om3/2026.05.004
 
 queue: normalsr
-ncpus: 208
+ncpus: 1664
 jobfs: 10GB
-walltime: 02:00:00
-jobname: access-rom3-demo
+walltime: 04:45:00
+jobname: tasman_ryf_20th
 
 model: access-om3
 exe: access-om3-MOM6
 input:
-    - /g/data/vk83/prerelease/configurations/inputs/access-rom3/regional_template/2026.09.24/
-    # drof/datm forcing data
+    - /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_20th
+    - /g/data/vk83/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-datm-ESMFmesh.nc
     - /g/data/vk83/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-drof-ESMFmesh.nc
-    - /g/data/qv56/replicas/input4MIPs/CMIP6Plus/OMIP/MRI/MRI-JRA55-do-1-6-0/land/
-    - /g/data/qv56/replicas/input4MIPs/CMIP6Plus/OMIP/MRI/MRI-JRA55-do-1-6-0/landIce/
-    - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/share/2026.07.30/ERA5-datm-ESMFmesh.nc
-    - /g/data/av17/access-nri/OM3/era5_rechunked_1h_yearly/
-
+    - /g/data/vk83/configurations/inputs/JRA-55/RYF/v1-6/2026.04.15
 runlog: false
 metadata:
     enable: false
@@ -59,3 +55,10 @@ qsub_flags: -W umask=027
 
 restart_freq: 1YS
 payu_minimum_version: 1.3.6
+project: g40
+laboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab
+mem: 8000GB
+storage:
+    gdata:
+        - tm70
+        - vk83
