@@ -1,0 +1,251 @@
+NOTE from PE     0: MPP_DOMAINS_SET_STACK_SIZE: stack size set to    32768.
+NOTE from PE     0: MPP_DOMAINS_SET_STACK_SIZE: stack size set to  5000000.
+NOTE from PE     0: field_manager_init:: You are using the legacy version of the field_table
+ 
+ Dumping coupler_mod/types tree
+types/
+      air_sea_gas_flux_generic/
+            implementation/
+                  ocmip2/
+                        num_parameters = 2
+                  duce/
+                        num_parameters = 1
+                  johnson/
+                        num_parameters = 2
+            num_flags = 0
+            use_atm_pressure = T
+            use_10m_wind_speed = T
+            pass_through_ice = F
+            atm/
+                  name[1] = 'pcair'
+                  name[2] = 'u10'
+                  name[3] = 'psurf'
+                  long_name[1] = 'Atmospheric concentration'
+                  long_name[2] = 'Wind speed at 10 m'
+                  long_name[3] = 'Surface atmospheric pressure'
+                  units[1] = 'mol/mol'
+                  units[2] = 'm/s'
+                  units[3] = 'Pa'
+            ice/
+                  name[1] = 'alpha'
+                  name[2] = 'csurf'
+                  name[3] = 'sc_no'
+                  long_name[1] = 'Solubility w.r.t. atmosphere'
+                  long_name[2] = 'Ocean concentration'
+                  long_name[3] = 'Schmidt number'
+                  units[1] = 'mol/m^3/atm'
+                  units[2] = 'mol/m^3'
+                  units[3] = 'dimensionless'
+            flux/
+                  name[1] = 'flux'
+                  name[2] = 'deltap'
+                  name[3] = 'kw'
+                  name[4] = 'flux0'
+                  long_name[1] = 'Surface flux'
+                  long_name[2] = 'Ocean-air delta pressure'
+                  long_name[3] = 'Piston velocity'
+                  long_name[4] = 'Surface flux no atm'
+                  units[1] = 'mol/m^2/s'
+                  units[2] = 'uatm'
+                  units[3] = 'm/s'
+                  units[4] = 'mol/m^2/s'
+      air_sea_gas_flux/
+            implementation/
+                  ocmip2/
+                        num_parameters = 2
+                  ocmip2_data/
+                        num_parameters = 2
+                  linear/
+                        num_parameters = 3
+            num_flags = 0
+            use_atm_pressure = T
+            use_10m_wind_speed = T
+            pass_through_ice = F
+            atm/
+                  name[1] = 'pcair'
+                  name[2] = 'u10'
+                  name[3] = 'psurf'
+                  long_name[1] = 'Atmospheric concentration'
+                  long_name[2] = 'Wind speed at 10 m'
+                  long_name[3] = 'Surface atmospheric pressure'
+                  units[1] = 'mol/mol'
+                  units[2] = 'm/s'
+                  units[3] = 'Pa'
+            ice/
+                  name[1] = 'alpha'
+                  name[2] = 'csurf'
+                  long_name[1] = 'Solubility from atmosphere times Schmidt number term'
+                  long_name[2] = 'Ocean concentration times Schmidt number term'
+                  units[1] = 'mol/m^3/atm'
+                  units[2] = 'mol/m^3'
+            flux/
+                  name = 'flux'
+                  long_name = 'Surface flux'
+                  units = 'mol/m^2/s'
+      air_sea_deposition/
+            implementation/
+                  dry/
+                        num_parameters = 1
+                  wet/
+                        num_parameters = 1
+            num_flags = 0
+            use_atm_pressure = F
+            use_10m_wind_speed = F
+            pass_through_ice = T
+            atm/
+                  name = 'deposition'
+                  long_name = 'Atmospheric deposition'
+                  units = 'kg/m^2/s'
+            ice/
+                  name = NULL
+                  long_name = NULL
+                  units = NULL
+            flux/
+                  name = 'flux'
+                  long_name = 'Surface deposition'
+                  units = 'mol/m^2/s'
+      land_sea_runoff/
+            implementation/
+                  river/
+                        num_parameters = 1
+            num_flags = 0
+            use_atm_pressure = F
+            use_10m_wind_speed = F
+            pass_through_ice = T
+            atm/
+                  name = 'runoff'
+                  long_name = 'Concentration in land runoff'
+                  units = 'mol/m^3'
+            ice/
+                  name = NULL
+                  long_name = NULL
+                  units = NULL
+            flux/
+                  name = 'flux'
+                  long_name = 'Concentration in land runoff'
+                  units = 'mol/m^3'
+NOTE from PE     0: open_param_file: MOM_input has been opened successfully.
+NOTE from PE     0: open_param_file: MOM_override has been opened successfully.
+NOTE from PE     0: close_param_file: MOM_input has been closed successfully.
+NOTE from PE     0: close_param_file: MOM_override has been closed successfully.
+ ==>Note from atmos_ocean_fluxes_mod(atmos_ocean_fluxes_init): No gas fluxes
+NOTE from PE     0: callTree: ---> ocean_model_init(), ocean_model_MOM.F90
+NOTE from PE     0: open_param_file: MOM_input has been opened successfully.
+NOTE from PE     0: open_param_file: MOM_override has been opened successfully.
+
+WARNING from PE     0: MOM_file_parser : DT over-ridden.  Line: 'DT = 600.0' in file MOM_override.
+
+
+WARNING from PE     0: MOM_file_parser : DT_THERM over-ridden.  Line: 'DT_THERM = 3600.0' in file MOM_override.
+
+
+WARNING from PE     0: MOM_file_parser : NIGLOBAL over-ridden.  Line: 'NIGLOBAL = 350' in file MOM_override.
+
+
+WARNING from PE     0: MOM_file_parser : NJGLOBAL over-ridden.  Line: 'NJGLOBAL = 286' in file MOM_override.
+
+
+WARNING from PE     0: MOM_file_parser : AUTO_MASKTABLE over-ridden.  Line: 'AUTO_MASKTABLE = True' in file MOM_override.
+
+
+WARNING from PE     0: MOM_file_parser : MINIMUM_DEPTH over-ridden.  Line: 'MINIMUM_DEPTH = 10.0' in file MOM_override.
+
+NOTE from PE     0: Found the optimum layout for auto-masking. Terminating iteration...
+NOTE from PE     0: MOM_domains_init: reading maskmap information from MOM_auto_mask_table
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   18  18  18  18  18  17  17  17  17  17  17  17  17  17  17  18  18  18  18  18
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_inc domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =    9   9   9   9   9   9   9   9   9   9   9   9   9   9   9   8   8   8   8   8
+  Y-AXIS =    8   8   8   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7
+ parse_mask_table: Number of domain regions masked in MOM_in =           40
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   16  16  16  16  16  16  16  16  16  16  15  15  16  16  16  16  16  16  16  16  16  16
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_inc domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =    8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   7
+  Y-AXIS =    8   8   8   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7
+NOTE from PE     0: diag_manager_mod::diag_manager_init: prepend_date only supported when diag_manager_init is called with time_init present.
+NOTE from PE     0: diag_manager_mod::diag_manager_init: You are using the legacy version of the diag table
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   16  16  16  16  16  16  16  16  16  16  15  15  16  16  16  16  16  16  16  16  16  16
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =    8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   7
+  Y-AXIS =    8   8   8   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7
+ MOM_MOSAIC domain decomposition
+whalo =    9, ehalo =    9, shalo =    9, nhalo =    9
+  X-AXIS =   32  32  32  32  32  32  32  32  32  32  30  30  32  32  32  32  32  32  32  32  32  32
+  Y-AXIS =   30  30  30  28  28  28  28  28  28  28  28  28  28  28  28  28  28  30  30  30
+ MOM_MOSAIC domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   16  16  16  16  16  16  16  16  16  16  15  15  16  16  16  16  16  16  16  16  16  16
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+
+WARNING from PE     0: MOM_file_parser : MAXIMUM_DEPTH over-ridden.  Line: 'MAXIMUM_DEPTH = 6000.0' in file MOM_override.
+
+
+WARNING from PE     0: MOM_file_parser : NK over-ridden.  Line: 'NK = 75' in file MOM_override.
+
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   18  18  18  18  18  17  17  17  17  17  17  17  17  17  17  18  18  18  18  18
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =    9   9   9   9   9   9   9   9   9   9   9   9   9   9   9   8   8   8   8   8
+  Y-AXIS =    8   8   8   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7
+ MOM_MOSAIC domain decomposition
+whalo =    9, ehalo =    9, shalo =    9, nhalo =    9
+  X-AXIS =   36  36  36  36  36  34  34  34  34  34  34  34  34  34  34  36  36  36  36  36
+  Y-AXIS =   30  30  30  28  28  28  28  28  28  28  28  28  28  28  28  28  28  30  30  30
+ MOM_MOSAIC domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   18  18  18  18  18  17  17  17  17  17  17  17  17  17  17  18  18  18  18  18
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   18  18  18  18  18  17  17  17  17  17  17  17  17  17  17  18  18  18  18  18
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =    9   9   9   9   9   9   9   9   9   9   9   9   9   9   9   8   8   8   8   8
+  Y-AXIS =    8   8   8   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   16  16  16  16  16  16  16  16  16  16  15  15  16  16  16  16  16  16  16  16  16  16
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =    8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   7
+  Y-AXIS =    8   8   8   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7
+
+WARNING from PE     0: MOM_file_parser : KV over-ridden.  Line: 'KV = 0.0' in file MOM_override.
+
+NOTE from PE     0: MOM_vert_friction: updateCFLtruncationValue set CFL limit to    2.000E-01
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   16  16  16  16  16  16  16  16  16  16  15  15  16  16  16  16  16  16  16  16  16  16
+  Y-AXIS =   15  15  15  14  14  14  14  14  14  14  14  14  14  14  14  14  14  15  15  15
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =    8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   8   7
+  Y-AXIS =    8   8   8   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7   7
+
+WARNING from PE     0: MOM_file_parser : KD over-ridden.  Line: 'KD = 8e-06' in file MOM_override.
+
+
+WARNING from PE     0: MOM_file_parser : SIMPLE_TKE_TO_KD over-ridden.  Line: 'SIMPLE_TKE_TO_KD = True' in file MOM_override.
+
+
+WARNING from PE     0: set_diffusivity_init: SIMPLE_TKE_TO_KD can not be used reliably with USE_REGRIDDING.
+
+
+FATAL from PE     0: file/field ./INPUT/chl.nc/CHL couldnt recognize axis atts in time_interp_external
+
