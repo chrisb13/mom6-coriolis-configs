@@ -1,3 +1,48 @@
 format: yamanifest
 version: 1.0
---- {}
+---
+work/access-om3.cpl.r.1909-01-01-00000.nc:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/access-om3.cpl.r.1909-01-01-00000.nc
+  hashes:
+    binhash: cebf87765fe9a48b5906a094da9ee26e
+    md5: e43d92995bfb374188c91d32ad4d7d50
+work/access-om3.datm.r.1909-01-01-00000.nc:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/access-om3.datm.r.1909-01-01-00000.nc
+  hashes:
+    binhash: b2a485a1dba8a4f8d0a4bfb7da37d972
+    md5: c493517f66a62a2fa211b03f9fa9b36d
+work/access-om3.drof.r.1909-01-01-00000.nc:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/access-om3.drof.r.1909-01-01-00000.nc
+  hashes:
+    binhash: 156160ddbc1e782abb3cd9f5b28e57f7
+    md5: d6ee2b6f10a0b4a1e6b6461985900b2e
+work/access-om3.mom6.r.1909-01-01-00000.nc:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/access-om3.mom6.r.1909-01-01-00000.nc
+  hashes:
+    binhash: 355f2174770e475e778bfd48affa2471
+    md5: 2ebff107d9fe4a48f550bfdf5a7805fc
+work/restart_metadata.yaml:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/restart_metadata.yaml
+  hashes:
+    binhash: b3d463d615a24801ce3052d2585ba9a1
+    md5: fcdba6e597adae8cc50cdbe69518b1bf
+work/rpointer.atm:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/rpointer.atm
+  hashes:
+    binhash: 6ac5bb2190db7595dd1591eda89112b5
+    md5: a87cba14e0172e2c7948babfe08dcd82
+work/rpointer.cpl:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/rpointer.cpl
+  hashes:
+    binhash: c41f7c71c953920bacf319300e5d8533
+    md5: 8cedf12c023db6702035bf090be5fda2
+work/rpointer.ocn:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/rpointer.ocn
+  hashes:
+    binhash: eb559239f0a9232f529771e8f70ad75a
+    md5: 7936e3971475b89ff2dc0c4349a157d2
+work/rpointer.rof:
+  fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/lab/archive/tasman_ryf_4th/restart008/rpointer.rof
+  hashes:
+    binhash: 9a1364a608830b64ca626b7afdd0f9d3
+    md5: 781cd69451cf32e936aa0424913bd230

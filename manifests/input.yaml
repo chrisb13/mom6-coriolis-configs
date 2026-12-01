@@ -99,32 +99,32 @@ work/INPUT/bathymetry_unfinished.nc:
 work/INPUT/bottom_roughness.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/bottom_roughness.nc
   hashes:
-    binhash: fa6685b51be8c5874a42761e746f95b1
-    md5: 3c7d7c04c872ebd413f329299bb39b7d
+    binhash: ec248ad4b7334d4c0ec4f0845442783f
+    md5: 84fa43bf35ee5cf0716ad86618bf0eaf
 work/INPUT/chl.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/chl.nc
   hashes:
-    binhash: b264e09353d0f6e116d896535b85d73e
-    md5: 691a93c49379c4a2badc5047c29c6ccb
+    binhash: 299a15ba93bd024231d73a1e67cb3421
+    md5: a57105d58f11b2afc6823b3ac45cc137
 work/INPUT/forcing_obc_segment_001.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/forcing_obc_segment_001.nc
   hashes:
-    binhash: a78c14541ce05349fd76ece48ad68510
+    binhash: 295cc5d4858c6f2bf58fc0146a77e252
     md5: 3f2733d0e559b7fba7d0aedcecf98214
 work/INPUT/forcing_obc_segment_002.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/forcing_obc_segment_002.nc
   hashes:
-    binhash: c0f8a308a3d3f0c65deb5b1a9e4cf1e7
+    binhash: fdbbd16edaffd8979096057c8e61009a
     md5: dff4b6ffa3930391a44b7a31ba671cf7
 work/INPUT/forcing_obc_segment_003.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/forcing_obc_segment_003.nc
   hashes:
-    binhash: 119517c65d327d1b34057857aed98ab8
+    binhash: 57f94bdccc42d6c11ee2c32f4ca4c88b
     md5: d9b31442ca5ecf6829aba773beef260a
 work/INPUT/forcing_obc_segment_004.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/forcing_obc_segment_004.nc
   hashes:
-    binhash: ef1f60d319de7d9f3bf4dad8d761f585
+    binhash: f2d14b08c203a7cf579e2fe98ef91dfa
     md5: b7253f36f98408065551afeb6de791dc
 work/INPUT/hgrid.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/hgrid.nc
@@ -154,13 +154,13 @@ work/INPUT/initial_conditions.png:
 work/INPUT/salt_sfc_restore.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/salt_sfc_restore.nc
   hashes:
-    binhash: e7cacb4fe3ab1fbd411346cb51853b39
-    md5: 486b86986c1b8fd3da4a78d3a900333c
+    binhash: 16ed769a34c28721334e255827e9798e
+    md5: 6feed9a1e9246e84db6cccf47c34d691
 work/INPUT/tideamp.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/tideamp.nc
   hashes:
-    binhash: 8881583e281e136e6af12027e32f09dd
-    md5: d7ff86952a89cf753fa3e9465598b4ee
+    binhash: 0f0d09c02a4af479fce36fe40f422a31
+    md5: 556bc00d89759429b72534f5cc01aa3e
 work/INPUT/vgrid.nc:
   fullpath: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/inputs/tasman_ryf_4th/vgrid.nc
   hashes:
