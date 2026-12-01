@@ -1,18 +1,21 @@
 #!/bin/bash
-#PBS -P g40
 #PBS -q normalsr
 #PBS -l ncpus=104,mem=500GB,walltime=04:00:00,jobfs=200GB
-#PBS -l storage=gdata/tm70+gdata/ik11+gdata/xp65+gdata/vk83
+#PBS -l storage=gdata/ik11+gdata/xp65+gdata/vk83
 #PBS -l wd
 #PBS -j oe
-# Step 2 of the Tasman hierarchy: run notebooks/02_setup_tasman.ipynb for one resolution (written with Claude Code).
-# Usage: qsub -N tas_setup_10 -v EXPT=tasman_10th,PARAMS="-p resolution 0.1 ..." -o logs/setup_tasman_10th.log pbs/setup.pbs
+# Step 2: build grid, bathymetry, IC, OBC and the payu config for one resolution (notebooks/02_setup_tasman.ipynb).
+# Usage: qsub -P <project> -v TASMAN_DIR=$TASMAN_DIR,EXPT=<expt>,PARAMS="<per-resolution -p ...>" setup/setup.pbs
+# (PARAMS for each resolution: setup/README.md; they are the injected parameters of the executed notebooks in setup/)
 set -eu
-T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman
+T=${TASMAN_DIR:?set TASMAN_DIR (see setup/README.md)}
 module use /g/data/xp65/public/modules
 module load conda/analysis3-26.10
-export PYTHONPATH=$T/venv-rmom6/lib/python3.12/site-packages
+export PYTHONPATH=$T/venv-rmom6/lib/python3.12/site-packages   # regional-mom6 1.0.4 on top of analysis3-26.10
 export ESMFMKFILE=/opt/conda/analysis3-26.10/lib/esmf.mk
 export TMPDIR=$PBS_JOBFS JUPYTER_DATA_DIR=$PBS_JOBFS/jupyter
 cd $T
-python -m papermill -k python3 notebooks/02_setup_tasman.ipynb notebooks/executed/02_setup_${EXPT}${TAG:-}.ipynb -p expt_name $EXPT -p n_workers 32 $PARAMS
+mkdir -p notebooks/executed
+python -m papermill -k python3 notebooks/02_setup_tasman.ipynb notebooks/executed/02_setup_${EXPT}.ipynb \
+    -p expt_name $EXPT -p n_workers 32 -p base $T -p raw_dir $T/raw/om2-01-ryf9091_y2090 \
+    -p template $T/repos/regional-template -p ryf_config $T/repos/om3-25km-ryf $PARAMS
