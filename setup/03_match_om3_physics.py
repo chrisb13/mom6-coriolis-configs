@@ -29,7 +29,7 @@ dt_therm = 3600.0
 dt_tracer_advect = 1200.0            # 0 -> leave at OM3 value / default (= DT_THERM)
 coupling_dt = 600                    # nuopc.runseq coupling step [s]
 kd = 8.0e-6                          # Chris 2026-11-24: 8e-6 at all resolutions (0 -> use the OM3 branch value)
-base = "/g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman"
+base = "/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman"
 om3_repo = base + "/repos/om3-25km-ryf"
 include_itides = True
 include_salt_restoring = True

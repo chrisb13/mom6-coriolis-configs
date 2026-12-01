@@ -8,7 +8,7 @@
 # Submit a Tasman rOM3 run with payu (payu cannot run inside the Claude session's container).
 # Usage: qsub -v EXPT=tasman-10th,NRUNS=1 -o logs/payu_<expt>.log pbs/payu_run.pbs   (written with Claude Code)
 set -eu
-T=/g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman
+T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman
 cd $T/rundirs/$EXPT
 module use /g/data/vk83/modules
 module load payu/1.3.6_1 2>/dev/null || module load payu
