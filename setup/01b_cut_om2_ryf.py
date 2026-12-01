@@ -19,7 +19,7 @@ label_year = 1900
 longitude_extent = [145, 180]
 latitude_extent = [-48, -25]
 buffer = 0.3
-out_dir = "/g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/raw/om2-01-ryf9091_y2090"
+out_dir = "/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/raw/om2-01-ryf9091_y2090"
 n_workers = 12
 
 # %%

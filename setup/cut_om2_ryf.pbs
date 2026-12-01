@@ -6,10 +6,10 @@
 #PBS -l wd
 #PBS -N tas_cut_ryf
 #PBS -j oe
-#PBS -o /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman/logs/cut_om2_ryf.log
+#PBS -o /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/logs/cut_om2_ryf.log
 # Step 1 (RYF): cut one OM2-01 RYF9091 year of IC/OBC (notebooks/01b_cut_om2_ryf.ipynb), written with Claude Code.
 set -eu
-T=/g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman
+T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman
 module use /g/data/xp65/public/modules
 module load conda/analysis3-26.10
 export PYTHONPATH=$T/venv-rmom6/lib/python3.12/site-packages   # regional-mom6 1.0.4 (pip) on top of analysis3-26.10

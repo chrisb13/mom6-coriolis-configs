@@ -8,7 +8,7 @@
 # Step 2 of the Tasman hierarchy: run notebooks/02_setup_tasman.ipynb for one resolution (written with Claude Code).
 # Usage: qsub -N tas_setup_10 -v EXPT=tasman_10th,PARAMS="-p resolution 0.1 ..." -o logs/setup_tasman_10th.log pbs/setup.pbs
 set -eu
-T=/g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/tasman
+T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman
 module use /g/data/xp65/public/modules
 module load conda/analysis3-26.10
 export PYTHONPATH=$T/venv-rmom6/lib/python3.12/site-packages
