@@ -1,0 +1,42 @@
+# Tasman Sea regional ACCESS-OM3, 1/20 degree, RYF: Coriolis-scheme branches from the end of the 10-year spin-up.
+# Base: config branch tasman-ryf-20th (control = SADOURNY75_ENSTRO + BOUND_CORIOLIS, spun up 1900-1909; how to build
+# and spin it up: setup/README.md on that branch, and README-tasman.md here).
+#   20th-enstro  control continued from the end-1909 restart (the comparison run)
+#   20th-energy  CORIOLIS_SCHEME = SADOURNY75_ENERGY, nothing else changed
+#   20th-noise1  ENSTRO from the end-1909 restart with Temp + N(0, 1e-6 degC) on ocean points, seed 1 (noise floor)
+#   20th-noise2  the same, seed 2
+# Every branch runs 1910-1913 (8 segments of 6 months).
+# Before generating:
+#   1. RESTART_DIR below = <laboratory>/archive/tasman_ryf_20th/restart019  (the restart dated 1910-01-01)
+#   2. the two noise restarts:
+#        python scripts/perturb_restart.py RESTART_DIR PERT_DIR1 1 --ocean-only
+#        python scripts/perturb_restart.py RESTART_DIR PERT_DIR2 2 --ocean-only
+# Run:  qsub -P <project> -v YAML=$PWD/tasman_ryf_20th.yaml,NAME=coriolis_ryf_20th,NRUNS=8 pbs/gen_and_run.pbs
+# The generator sets jobname = repository_directory, so all four show as "coriolis_r" in qstat.
+# As run (2 Dec 2026): tasman/as-run/coriolis_ryf_20th.yaml (same branch contents; there the enstro branch was a
+# perturbation of an unrun "20th-control" branch, and paths were absolute).
+model_type: access-om3
+repository_url: git@github.com:chrisb13/mom6-coriolis-configs.git
+start_point: "6312cdf"
+test_path: EDIT_ME   # a directory of your own, e.g. /g/data/<project>/$USER/coriolis-experiments
+repository_directory: coriolis_ryf_20th
+control_branch_name: 20th-enstro
+
+Control_Experiment:
+  config.yaml:
+    restart: RESTART_DIR
+    experiment: tasman_ryf_20th-enstro   # metadata is off in this config, so each branch names its own archive
+
+Perturbation_Experiment:
+  schemes:
+    branches: [20th-energy]
+    MOM_input:
+      CORIOLIS_SCHEME: ['"SADOURNY75_ENERGY"']
+    config.yaml:
+      restart: [RESTART_DIR]
+      experiment: [tasman_ryf_20th-energy]
+  noise:
+    branches: [20th-noise1, 20th-noise2]
+    config.yaml:
+      restart: [PERT_DIR1, PERT_DIR2]
+      experiment: [tasman_ryf_20th-noise1, tasman_ryf_20th-noise2]

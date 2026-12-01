@@ -1,0 +1,33 @@
+# Coriolis-scheme test on the Tasman RYF 1/10 control (written with Claude Code; final 2026-12-02).
+# Control tasman_ryf_10th = SADOURNY75_ENSTRO + BOUND_CORIOLIS (as ACCESS-OM3), spun up 1900-1909 under RYF9091.
+# Branch point (Chris, 2 Dec): END OF THE 10-YEAR SPIN-UP, end-1909 = control restart009 (dated 1910-01-01); every branch
+# runs 1910-1913. (By end-1909 all three resolutions have two years in a row with annual KE change < 5%.)
+#   10th-enstro : continuation of the control (SADOURNY75_ENSTRO, unchanged restart)
+#   10th-energy : CORIOLIS_SCHEME = SADOURNY75_ENERGY (one line changed)
+#   10th-noise1 : ENSTRO, restart Temp + N(0, 1e-6 degC), seed 1 (noise floor)
+#   10th-noise2 : ENSTRO, restart Temp + N(0, 1e-6 degC), seed 2
+# Perturbed restarts: python mom6-coriolis-configs/experiment-generator/scripts/perturb_restart.py /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/lab/archive/tasman_ryf_10th/restart009 /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/restarts/tasman_ryf_10th-end1909-pert<seed> <seed>
+# Equilibrated answer = ENERGY - ENSTRO over 1910-1913, judged against the spread of ENSTRO, noise1, noise2.
+# 10th-control = the start point unchanged; it is NOT run (tasman/pbs/gen_and_run_branches.pbs runs only BRANCHES).
+# metadata is disabled in these configs, so each branch sets its own experiment name (else they share one archive);
+# the generator forces jobname = repository_directory, so all branch jobs show as "coriolis_r" in qstat.
+model_type: access-om3
+repository_url: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/configs/tasman-ryf
+start_point: "db528f9"
+test_path: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/scheme-runs
+repository_directory: coriolis_ryf_10th
+control_branch_name: 10th-control
+
+Perturbation_Experiment:
+  schemes:
+    branches: [10th-enstro, 10th-energy]
+    MOM_input:
+      CORIOLIS_SCHEME: ['"SADOURNY75_ENSTRO"', '"SADOURNY75_ENERGY"']
+    config.yaml:
+      restart: [/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/lab/archive/tasman_ryf_10th/restart009, /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/lab/archive/tasman_ryf_10th/restart009]
+      experiment: [tasman_ryf_10th-enstro, tasman_ryf_10th-energy]
+  noise:
+    branches: [10th-noise1, 10th-noise2]
+    config.yaml:
+      restart: [/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/restarts/tasman_ryf_10th-end1909-pert1, /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman/restarts/tasman_ryf_10th-end1909-pert2]
+      experiment: [tasman_ryf_10th-noise1, tasman_ryf_10th-noise2]

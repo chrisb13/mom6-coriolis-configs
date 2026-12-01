@@ -13,7 +13,7 @@ it matter?). Each config branch is one runnable payu configuration; the scheme t
 | `jet` (1946ba7) | Phillips two-layer jet, 10 / 40 km, 400 days | §5 main experiment | `jet.yaml` |
 | ACCESS-NRI/access-om3-configs `dev-MC_100km_jra_ryf` @ 6130fff | global ACCESS-OM3, 100 km, RYF | §6 planet | `om3_100km.yaml` |
 | ACCESS-Community-Hub/anu-tub @ e413708 | idealised 0.25° sector ocean, 5-yr spin-up then branches | §6 eddies | `anu_tub_spinup.yaml`, then `anu_tub_branches.yaml` (+ `scripts/perturb_restart.py`) |
-| Tasman Sea regional 1/4°, 1/10°, 1/20° | regional ACCESS-OM3, RYF | to come | to come; inputs are generated, not stored |
+| `tasman-ryf-4th` (0cbb9e6), `tasman-ryf-10th` (cd65d8e), `tasman-ryf-20th` (6312cdf) | Tasman Sea regional ACCESS-OM3, 1/4°, 1/10°, 1/20°, RYF; 10-yr spin-up then branches 1910-13 | §6 eddies (to come) | `tasman_ryf_<res>.yaml` (+ `scripts/perturb_restart.py --ocean-only`); full sequence in `experiment-generator/README-tasman.md`; inputs are generated (`setup/` on each branch), not stored |
 
 Configurations that already exist elsewhere (100 km, ANU-TUB) are not copied here: the sweep branches from the
 upstream repository at a fixed commit and changes only the Coriolis settings (plus, for ANU-TUB, the executable and

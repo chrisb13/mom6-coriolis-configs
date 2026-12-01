@@ -1,0 +1,25 @@
+#!/bin/bash
+# Restart payu chains for branches whose run failed before writing any output: `payu sweep` (removes the failed work
+# dir, keeps the archive) then `payu run -n NRUNS` in each branch worktree.
+# Usage (written with Claude Code, 2026-12-02):
+#   qsub -P tm70 -v SPECS="4th-noise1:4 10th-noise1:4 20th-noise1:8" -o logs/resume.log pbs/resume_branches.pbs
+#PBS -q copyq
+#PBS -l ncpus=1
+#PBS -l mem=4GB
+#PBS -l walltime=00:30:00
+#PBS -l storage=gdata/vk83+gdata/tm70
+#PBS -j oe
+set -e
+[ -n "$SPECS" ] || { echo 'need -v SPECS="<res>-<branch>:<nruns> ..."'; exit 1; }
+T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman
+module purge
+module use /g/data/vk83/modules
+module load payu/1.3.6_1
+for spec in $SPECS; do
+  b=${spec%:*}; n=${spec#*:}; r=${b%%-*}
+  echo "== $b (NRUNS $n)"
+  cd $T/scheme-runs/wt/$b/coriolis_ryf_$r
+  grep -E '^(experiment|restart):' config.yaml
+  payu sweep
+  payu run -n $n
+done

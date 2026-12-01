@@ -1,0 +1,42 @@
+#!/bin/bash
+# Generate the Coriolis-scheme branches for one Tasman resolution from its sweep YAML, then for each branch named in
+# BRANCHES: make a git worktree and `payu run -n NRUNS` (payu submits the model jobs itself, project/queue from the
+# branch's config.yaml: g40 normalsr, which runs in bonussr while g40's grant is used up).
+# copyq: the generator/payu fetch a metadata schema from GitHub; only copyq has internet.
+# The <res>-control branch (start point unchanged) is deliberately NOT run: <res>-enstro continues it from the branch restart.
+# Usage (written with Claude Code, 2026-12-02):
+#   qsub -P tm70 -v RES=4th,NRUNS=4  -o logs/gen_branches_4th.log  pbs/gen_and_run_branches.pbs
+#   qsub -P tm70 -v RES=10th,NRUNS=4 -o logs/gen_branches_10th.log pbs/gen_and_run_branches.pbs
+#   qsub -P tm70 -v RES=20th,NRUNS=8 -o logs/gen_branches_20th.log pbs/gen_and_run_branches.pbs   (6-month segments)
+#   SKIPGEN=1 reuses already generated branches; NORUN=1 generates only (inspect the branches first).
+#PBS -q copyq
+#PBS -l ncpus=1
+#PBS -l mem=4GB
+#PBS -l walltime=01:00:00
+#PBS -l storage=gdata/vk83+gdata/tm70
+#PBS -j oe
+set -e
+[ -n "$RES" ] && [ -n "$NRUNS" ] || { echo 'need -v RES=4th|10th|20th,NRUNS=N'; exit 1; }
+T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/tasman
+YAML=$T/sweeps/coriolis_ryf_$RES.yaml
+NAME=coriolis_ryf_$RES
+E=$T/scheme-runs
+BRANCHES=${BRANCHES:-"$RES-enstro $RES-energy $RES-noise1 $RES-noise2"}
+module purge
+module use /g/data/vk83/modules
+module load payu/1.3.6_1
+cd $T/sweeps
+[ -n "$SKIPGEN" ] || experiment-generator -i "$YAML"
+[ -n "$NORUN" ] && { git -C "$E/$NAME" branch -v; exit 0; }
+git -C "$E/$NAME" checkout -q "$RES-control"   # generator leaves the repo on its last branch, which blocks a worktree for it
+for b in $BRANCHES; do
+  echo "== $b"
+  git -C "$E/$NAME" show-ref -q --verify "refs/heads/$b" || { echo "   no such branch"; exit 1; }
+  [ -d "$E/wt/$b/$NAME" ] && { echo "   worktree exists, assuming already submitted"; continue; }
+  git -C "$E/$NAME" worktree add "$E/wt/$b/$NAME" "$b"
+  cd "$E/wt/$b/$NAME"
+  grep -E '^(experiment|jobname|restart|project|queue):' config.yaml
+  grep '^CORIOLIS_SCHEME' MOM_input
+  payu run -n $NRUNS
+  cd - >/dev/null
+done

@@ -1,0 +1,26 @@
+#!/bin/bash
+# Restart payu chains whose first segment failed before writing output (e.g. a bad restart): `payu sweep` (removes the
+# failed work dir, keeps the archive and its error_logs) then `payu run -n NRUNS` in each worktree made by gen_and_run.pbs.
+# copyq: payu fetches a metadata schema from GitHub; only copyq has internet.
+# Usage: qsub -P <project> -v E=<test_path>,NAME=<repository_directory>,SPECS="<branch>:<nruns> ..." pbs/resume_branches.pbs
+#   e.g. SPECS="4th-noise1:4 4th-noise2:4", E and NAME as in the sweep YAML (worktrees are $E/wt/<branch>/$NAME)
+#PBS -q copyq
+#PBS -l ncpus=1
+#PBS -l mem=4GB
+#PBS -l walltime=00:30:00
+#PBS -l storage=gdata/vk83
+# (add +gdata/<project> to the storage line above for your own /g/data paths)
+#PBS -j oe
+set -e
+[ -n "$E" ] && [ -n "$NAME" ] && [ -n "$SPECS" ] || { echo 'need -v E=...,NAME=...,SPECS="<branch>:<nruns> ..."'; exit 1; }
+module purge
+module use /g/data/vk83/modules
+module load payu/1.3.6_1
+for spec in $SPECS; do
+  b=${spec%:*}; n=${spec#*:}
+  echo "== $b (NRUNS $n)"
+  cd "$E/wt/$b/$NAME"
+  grep -E '^(experiment|restart):' config.yaml || true
+  payu sweep
+  payu run -n $n
+done
