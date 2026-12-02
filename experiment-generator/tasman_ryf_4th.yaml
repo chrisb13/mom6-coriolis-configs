@@ -5,6 +5,9 @@
 #   4th-energy  CORIOLIS_SCHEME = SADOURNY75_ENERGY, nothing else changed
 #   4th-noise1  ENSTRO from the end-1909 restart with Temp + N(0, 1e-6 degC) on ocean points, seed 1 (noise floor)
 #   4th-noise2  the same, seed 2
+#   4th-lamb81  CORIOLIS_SCHEME = ARAKAWA_LAMB81, nothing else changed (added 3 Dec 2026)
+#   4th-weno5   CORIOLIS_SCHEME = WENOVI5TH_PV_ENSTRO, nothing else changed (added 3 Dec 2026)
+#   BOUND_CORIOLIS stays True in every branch, as in ACCESS-OM3; MOM6 applies it after whichever scheme is chosen.
 # Every branch runs 1910-1913 (4 segments of 12 months).
 # Before generating:
 #   1. RESTART_DIR below = <laboratory>/archive/tasman_ryf_4th/restart009  (the restart dated 1910-01-01)
@@ -14,7 +17,8 @@
 # Run:  qsub -P <project> -v YAML=$PWD/tasman_ryf_4th.yaml,NAME=coriolis_ryf_4th,NRUNS=4 pbs/gen_and_run.pbs
 # The generator sets jobname = repository_directory, so all four show as "coriolis_r" in qstat.
 # As run (2 Dec 2026): tasman/as-run/coriolis_ryf_4th.yaml (same branch contents; there the enstro branch was a
-# perturbation of an unrun "4th-control" branch, and paths were absolute).
+# perturbation of an unrun "4th-control" branch, and paths were absolute). 4th-lamb81 and 4th-weno5 were generated
+# later from a separate sweep, tasman/as-run/coriolis_ryf_4th_x.yaml (branches 4th_x-lamb81, 4th_x-weno5; same base commit).
 model_type: access-om3
 repository_url: git@github.com:chrisb13/mom6-coriolis-configs.git
 start_point: "0cbb9e6"
@@ -29,12 +33,12 @@ Control_Experiment:
 
 Perturbation_Experiment:
   schemes:
-    branches: [4th-energy]
+    branches: [4th-energy, 4th-lamb81, 4th-weno5]
     MOM_input:
-      CORIOLIS_SCHEME: ['"SADOURNY75_ENERGY"']
+      CORIOLIS_SCHEME: ['"SADOURNY75_ENERGY"', '"ARAKAWA_LAMB81"', '"WENOVI5TH_PV_ENSTRO"']
     config.yaml:
-      restart: [RESTART_DIR]
-      experiment: [tasman_ryf_4th-energy]
+      restart: [RESTART_DIR, RESTART_DIR, RESTART_DIR]
+      experiment: [tasman_ryf_4th-energy, tasman_ryf_4th-lamb81, tasman_ryf_4th-weno5]
   noise:
     branches: [4th-noise1, 4th-noise2]
     config.yaml:
