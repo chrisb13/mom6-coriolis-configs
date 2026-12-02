@@ -8,16 +8,14 @@
 #   4th-lamb81  CORIOLIS_SCHEME = ARAKAWA_LAMB81, nothing else changed (added 3 Dec 2026)
 #   4th-weno5   CORIOLIS_SCHEME = WENOVI5TH_PV_ENSTRO, nothing else changed (added 3 Dec 2026)
 #   BOUND_CORIOLIS stays True in every branch, as in ACCESS-OM3; MOM6 applies it after whichever scheme is chosen.
-# Segments of 12 months: enstro, energy, noise1, noise2 run 1910-1919 (10 segments); lamb81 and weno5 1910-1913 (4).
+# Every branch runs 1910-1919 (10 segments of 12 months).
 # Before generating:
 #   1. RESTART_DIR below = <laboratory>/archive/tasman_ryf_4th/restart009  (the restart dated 1910-01-01)
 #   2. the two noise restarts:
 #        python scripts/perturb_restart.py RESTART_DIR PERT_DIR1 1 --ocean-only
 #        python scripts/perturb_restart.py RESTART_DIR PERT_DIR2 2 --ocean-only
-# Run:  qsub -P <project> -v YAML=$PWD/tasman_ryf_4th.yaml,NAME=coriolis_ryf_4th,NRUNS=10,BRANCHES="4th-enstro 4th-energy 4th-noise1 4th-noise2" pbs/gen_and_run.pbs
-#       then (after that job has generated the branches):
-#       qsub -P <project> -v YAML=$PWD/tasman_ryf_4th.yaml,NAME=coriolis_ryf_4th,NRUNS=4,SKIPGEN=1,BRANCHES="4th-lamb81 4th-weno5" pbs/gen_and_run.pbs
-# (As run, the first four were run to 1913 and then continued with `payu run -n 6`; same result as NRUNS=10.)
+# Run:  qsub -P <project> -v YAML=$PWD/tasman_ryf_4th.yaml,NAME=coriolis_ryf_4th,NRUNS=10 pbs/gen_and_run.pbs
+# (As run, every branch was run to 1913 first and then continued with `payu run -n 6`; same result as NRUNS=10.)
 # The generator sets jobname = repository_directory, so all four show as "coriolis_r" in qstat.
 # As run (2 Dec 2026): tasman/as-run/coriolis_ryf_4th.yaml (same branch contents; there the enstro branch was a
 # perturbation of an unrun "4th-control" branch, and paths were absolute). 4th-lamb81 and 4th-weno5 were generated
