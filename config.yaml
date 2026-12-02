@@ -5,7 +5,7 @@
 # @ 880ef40, unchanged through its Run 25). Project, laboratory, experiment name and restart are set per branch by the
 # sweep file (experiment-generator/om3_25km_ryf.yaml).
 # 1-month reproduction check (2026-12-02): restart from the run's own year-20 restart and run January 1920 with
-# ENSTRO, unchanged. Must match output019 of MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 bit for bit (ocean.stats,
+# ENSTRO, unchanged. Must match output020 (= 1920; restart019 is written at the end of output019) of MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 bit for bit (ocean.stats,
 # January diagnostics); then that run's years 1920-1924 serve as the ENSTRO control for the branches.
 project: g40
 laboratory: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/lab
