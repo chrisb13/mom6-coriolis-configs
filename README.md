@@ -11,13 +11,16 @@ it matter?). Each config branch is one runnable payu configuration; the scheme t
 | `toy-8x8` (bc3487d) | 8×8 one-layer ocean, one 1 s step | §3 tiny ocean | `toy_all.yaml` |
 | `gyre` (4bf7dd0) | wind-driven single gyre, 25 km, 180 days | §4 warm-up | `gyre_schemes.yaml`, `gyre_nodrag.yaml`, `gyre_munk.yaml` |
 | `jet` (1946ba7) | Phillips two-layer jet, 10 / 40 km, 400 days | §5 main experiment | `jet.yaml` |
-| ACCESS-NRI/access-om3-configs `dev-MC_100km_jra_ryf` @ 6130fff | global ACCESS-OM3, 100 km, RYF | §6 planet | `om3_100km.yaml` |
+| ACCESS-NRI/access-om3-configs `dev-MC_100km_jra_ryf` @ 6130fff | global ACCESS-OM3, 100 km, RYF, 2 years from rest | not used on the page any more (removed 2 Dec 2026: not spun up) | `om3_100km.yaml` |
 | ACCESS-Community-Hub/anu-tub @ e413708 | idealised 0.25° sector ocean, 5-yr spin-up then branches | §6 eddies | `anu_tub_spinup.yaml`, then `anu_tub_branches.yaml` (+ `scripts/perturb_restart.py`) |
-| `tasman-ryf-4th` (0cbb9e6), `tasman-ryf-10th` (cd65d8e), `tasman-ryf-20th` (6312cdf) | Tasman Sea regional ACCESS-OM3, 1/4°, 1/10°, 1/20°, RYF; 10-yr spin-up then branches 1910-13 | §6 eddies (to come) | `tasman_ryf_<res>.yaml` (+ `scripts/perturb_restart.py --ocean-only`); full sequence in `experiment-generator/README-tasman.md`; inputs are generated (`setup/` on each branch), not stored |
+| `tasman-ryf-4th` (0cbb9e6), `tasman-ryf-10th` (cd65d8e), `tasman-ryf-20th` (6312cdf) | Tasman Sea regional ACCESS-OM3, 1/4°, 1/10°, 1/20°, RYF; 10-yr spin-up then branches 1910-13 | §6 Tasman (to come) | `tasman_ryf_<res>.yaml` (+ `scripts/perturb_restart.py --ocean-only`); full sequence in `experiment-generator/README-tasman.md`; inputs are generated (`setup/` on each branch), not stored |
+| `om3-25km-ryf` (d4d1616) = ACCESS-Community-Hub/access-om3-experiments `MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028` @ 880ef40 + run bookkeeping | global ACCESS-OM3 25 km, RYF, WOMBATlite; branches from that experiment's year-20 restart (1920), whose own years 1920-1924 are the ENSTRO control | §6 global (to come) | `om3_25km_ryf.yaml` (+ `scripts/perturb_restart.py --ocean-only` on the tiled restart); `om3-25km-ryf-check` = 1-month bit-for-bit reproduction check |
 
 Configurations that already exist elsewhere (100 km, ANU-TUB) are not copied here: the sweep branches from the
 upstream repository at a fixed commit and changes only the Coriolis settings (plus, for ANU-TUB, the executable and
 run bookkeeping). Runs that branch from a spun-up state take the restart directory as a placeholder in the YAML.
+
+Working on this repository with an AI agent, or reviewing it: see `AGENTS.md`.
 
 ## How to reproduce a sweep
 
