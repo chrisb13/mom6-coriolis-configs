@@ -1,30 +1,24 @@
 # Payu configuration
 
-# If submitting to a different project to your default, uncomment line below 
-# and change project code as appropriate; also set shortpath below
-project: ol01
-# Force payu to always find, and save, files in this scratch project directory
-shortpath: /scratch/x77
-
+# Coriolis-scheme branches (mom6-coriolis-configs, 2026-12-02): this commit changes only run bookkeeping; the model
+# configuration is exactly that of MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 (ACCESS-Community-Hub/access-om3-experiments
+# @ 880ef40, unchanged through its Run 25). Project, laboratory, experiment name and restart are set per branch by the
+# sweep file (experiment-generator/om3_25km_ryf.yaml).
 storage:
    gdata:
       - tm70
-
-# Using payu sync is recommend to copy data from ephemeral scratch space to 
-# longer term storage
-sync:
-    enable: True   # set path below and change to true
-    base_path: /g/data/ik11/outputs/access-om3-025/ # Set to location on /g/data (e.g. /g/data/PROJECT/USER/)
-    restarts: True
-    exclude_uncollated: False
+      - vk83
+      - ik11
 
 #Model software version
+# The run used module access-om3/pr264-25 (since removed from vk83/prerelease). Its executable is still in place and is
+# used directly (exe below; md5 6e71adc47946404bd687e8aada8e6364, as in the run's manifests/exe.yaml). Its libraries are
+# found through RPATH; openmpi/5.0.8 is the MPI it was built with.
 modules:
     use:
         - /g/data/vk83/modules
-        - /g/data/vk83/prerelease/modules
     load:
-        - access-om3/pr264-25
+        - openmpi/5.0.8
         - model-tools/mppnccombine-fast/2026.10.000-1
 
 queue: normalsr
@@ -32,10 +26,9 @@ ncpus: 2704
 jobfs: 10GB
 mem: 13000GB
 walltime: 8:00:00
-jobname: MC_25km_jra_ryf+wombatlite
 
 model: access-om3
-exe: access-om3-MOM6-CICE6
+exe: /g/data/vk83/prerelease/apps/spack/1.1/release/linux-x86_64_v4/access3-2026.03.002-mfvxyjbmqwzddrlc366cbhhjwplozclw/bin/access-om3-MOM6-CICE6
 input:
     - /g/data/tm70/aek156/make_om3_topo/kmt.nc
     - /g/data/vk83/configurations/inputs/access-om3/share/grids/global.25km/2026.06.11/ocean_hgrid.nc
@@ -58,9 +51,9 @@ input:
     - /g/data/vk83/configurations/inputs/access-om3/wombat/initial_conditions/share/2026.05.07/wombatlite_ic.nc
     - /g/data/vk83/configurations/inputs/JRA-55/RYF/v1-6/2026.04.15
 
-runlog: True
-metadata: 
-    enable: true
+runlog: False
+metadata:
+    enable: false
 manifest:
   reproduce:
     exe: False
@@ -82,7 +75,7 @@ collate:
 userscripts:
     archive: /usr/bin/bash /g/data/vk83/apps/om3-scripts/payu_config/archive.sh
 
-postscript: -v PROJECT,SCRIPTS_DIR=/g/data/vk83/apps/om3-scripts -lstorage=${PBS_NCI_STORAGE}+gdata/xp65 /g/data/vk83/apps/om3-scripts/payu_config/postscript.sh
+# postscript (intake datastore build) removed: not needed for these branches
 
 qsub_flags: -W umask=027
 
