@@ -2,6 +2,8 @@
 # Generate the branches for one sweep YAML, then for each branch: make a git worktree and `payu run` (payu submits
 # the model job itself to normalsr). copyq: payu fetches a metadata schema from GitHub; only copyq has internet.
 # Usage: qsub -P <project> -v YAML=/abs/sweep.yaml,NAME=coriolis_jet[,NRUNS=2] gen_and_run.pbs
+# Optional: BRANCHES="b1 b2" runs only those branches (for sweeps whose members run for different lengths: call once
+# per length, adding SKIPGEN=1 after the first call so the branches are not generated again).
 # NAME = repository_directory in the YAML. Branches and worktrees go under the YAML's test_path.
 #PBS -q copyq
 #PBS -l ncpus=1
@@ -24,6 +26,7 @@ for b in $(git -C "$E/$NAME" for-each-ref --format='%(refname:short)' refs/heads
   echo "== $b"
   # only run branches the generator made: skip any that also exist in the source repository (e.g. toy-8x8 itself)
   git -C "$E/$NAME" show-ref -q --verify "refs/remotes/origin/$b" && { echo "   source branch, skipped"; continue; }
+  [ -n "$BRANCHES" ] && ! [[ " $BRANCHES " == *" $b "* ]] && { echo "   not in BRANCHES, skipped"; continue; }
   [ -d "$E/wt/$b/$NAME" ] && continue   # already has a worktree, so payu run was already submitted
   git -C "$E/$NAME" worktree add "$E/wt/$b/$NAME" "$b"
   cd "$E/wt/$b/$NAME"; payu run -n ${NRUNS:-1}; cd - >/dev/null
