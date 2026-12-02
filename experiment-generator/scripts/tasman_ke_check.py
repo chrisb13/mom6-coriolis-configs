@@ -22,9 +22,10 @@ DAY0 = 693135          # 1900-01-01 in the model's day count (NO_LEAP)
 
 def read(f):
     d, en = [], []
-    for l in open(f).read().splitlines()[2:]:
+    for l in open(f).read().splitlines():
         p = l.split(",")
-        d.append(float(p[1])); en.append(float(p[3].split()[1]))
+        if len(p) > 3 and p[3].split()[:1] == ["En"]:     # data lines only (these ocean.stats files have no header)
+            d.append(float(p[1])); en.append(float(p[3].split()[1]))
     return np.array(d), np.array(en)
 
 
@@ -35,7 +36,8 @@ for r in ["ryf_4th", "ryf_10th", "ryf_20th"]:
         print(f"{r}: no output"); continue
     parts = [read(f) for f in files]
     d = np.concatenate([p[0] for p in parts]); en = np.concatenate([p[1] for p in parts])
-    yr = np.floor((d - DAY0) / 365).astype(int)
+    d, i = np.unique(d, return_index=True); en = en[i]     # each segment's first line repeats the previous segment's last
+    yr = np.floor((d - DAY0 - 1e-6) / 365).astype(int)    # a stamp at the end of day k belongs to the year containing day k
     years = sorted(set(yr))
     full = [y for y in years if (yr == y).sum() >= 360]
     means = {y: en[yr == y].mean() for y in years}
