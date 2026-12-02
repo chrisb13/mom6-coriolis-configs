@@ -1,0 +1,45 @@
+# AS RUN on Gadi (Claude Code, 2026-12-02/03): local configs repo, absolute paths, project g40 (runs in bonussr), laboratory set.
+# Global ACCESS-OM3 25 km, RYF (with WOMBATlite): Coriolis-scheme branches from year 20 of an existing spun-up run.
+# Base: config branch om3-25km-ryf = MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 (ACCESS-Community-Hub/
+# access-om3-experiments @ 880ef40) + one commit of run bookkeeping (no change to the model configuration).
+# That experiment (output on /g/data/ik11/outputs/access-om3-025/) ran 1900-1924 with SADOURNY75_ENSTRO + BOUND_CORIOLIS.
+# Its own years 1920-1924 are the ENSTRO control: valid because branch om3-25km-ryf-check reproduces its January 1920
+# bit for bit from its year-20 restart (restart019, dated 1920-01-01). So no ENSTRO branch is run here:
+#   25km-control  the start point unchanged, NOT run
+#   25km-energy   CORIOLIS_SCHEME = SADOURNY75_ENERGY, nothing else changed
+#   25km-noise1   ENSTRO from restart019 with Temp + N(0, 1e-6 degC) on ocean points, seed 1 (noise floor)
+#   25km-noise2   the same, seed 2
+# Every branch runs 1920-1924 (5 segments of 1 year, ~3.5 h each on 2704 cores).
+# Before generating:
+#   1. RESTART_DIR = /g/data/ik11/outputs/access-om3-025/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028/restart019
+#   2. the noise restarts (the restart is split into IO tiles; the script handles that):
+#        python scripts/perturb_restart.py RESTART_DIR PERT_DIR1 1 --ocean-only
+#        python scripts/perturb_restart.py RESTART_DIR PERT_DIR2 2 --ocean-only
+#        python scripts/check_perturbation.py RESTART_DIR PERT_DIR1     (and PERT_DIR2)
+# Run (generate, then run only the three branches, not 25km-control):
+#   qsub -P <project> -v YAML=$PWD/om3_25km_ryf.yaml,NAME=om3_25km,NRUNS=5 pbs/gen_and_run.pbs
+# As run on Gadi: om3-25km/as-run/om3_25km_ryf.yaml (absolute paths, project g40, laboratory set).
+model_type: access-om3
+repository_url: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/mom6-coriolis-configs
+start_point: "d4d1616"
+test_path: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/scheme-runs
+repository_directory: om3_25km
+control_branch_name: 25km-control
+
+Perturbation_Experiment:
+  schemes:
+    branches: [25km-energy]
+    MOM_input:
+      CORIOLIS_SCHEME: ['"SADOURNY75_ENERGY"']
+    config.yaml:
+      restart: [/g/data/ik11/outputs/access-om3-025/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028/restart019]
+      project: [g40]
+      laboratory: [/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/lab]
+      experiment: [om3_25km_ryf-energy]   # metadata is off in this config, so each branch names its own archive
+  noise:
+    branches: [25km-noise1, 25km-noise2]
+    config.yaml:
+      restart: [/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/restarts/om3_25km_ryf-1920-pert1, /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/restarts/om3_25km_ryf-1920-pert2]
+      project: [g40, g40]
+      laboratory: [/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/lab, /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/lab]
+      experiment: [om3_25km_ryf-noise1, om3_25km_ryf-noise2]
