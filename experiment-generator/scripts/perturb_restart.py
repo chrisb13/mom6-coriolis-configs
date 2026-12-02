@@ -11,6 +11,9 @@ the 'noise floor' member: same model, same scheme, initial state different by fa
 If Temp has a 'checksum' attribute it is rewritten to match the new data (MOM6/FMS convention: the 64-bit integer
 sum of the float64 bit patterns, wrapping, as 16 hex digits); otherwise MOM6 stops with
 "MOM_restart(restore_state): Checksum of input field Temp ... does not match".
+Restarts written with an IO_LAYOUT are split into tile files (<name>.nc.0000, .0001, ...). The checksum attribute is
+then the checksum of the whole field, the same in every tile, and equals the wrapping sum over all tiles (checked on
+the 25 km ACCESS-OM3 restart, 52 tiles): every tile is perturbed and gets the new whole-field checksum.
 """
 import shutil, sys
 from pathlib import Path
@@ -28,13 +31,10 @@ rng = np.random.default_rng(seed)
 print(f"seed {seed}, ocean only: {ocean_only}")
 
 
-def mom_checksum(x):
-    s = np.asarray(x, dtype="<f8").view(np.uint64).sum(dtype=np.uint64)
-    return "%16X" % int(s)
-
-
 n = 0
-for f in sorted(list(dst.glob("MOM.res*.nc")) + list(dst.glob("*.mom6.r.*.nc"))):
+files = sorted(set(dst.glob("MOM.res*.nc")) | set(dst.glob("*.mom6.r.*.nc")) | set(dst.glob("*.mom6.r.*.nc.[0-9]*")))
+total, tiles = np.uint64(0), []      # whole-field checksum and the files holding Temp (one, or all tiles of one field)
+for f in files:
     with netCDF4.Dataset(f, "r+") as ds:
         if "Temp" in ds.variables:
             v = ds["Temp"]; a = v[:]
@@ -45,11 +45,17 @@ for f in sorted(list(dst.glob("MOM.res*.nc")) + list(dst.glob("*.mom6.r.*.nc")))
             v[:] = np.where(mask, a, np.ma.filled(a, 0) + noise)
             n += 1
             print(f"perturbed Temp in {f.name}: shape {a.shape}, {(~mask).sum()} points, "
-                  f"max |noise| {np.abs(noise[~mask]).max():.2e}")
+                  f"max |noise| {np.abs(noise[~mask]).max() if (~mask).any() else 0:.2e}")
             if "checksum" in v.ncattrs():
                 v.set_auto_maskandscale(False)
-                old, new = v.getncattr("checksum"), mom_checksum(v[:])
-                v.setncattr("checksum", new)
-                print(f"  checksum attribute {old.strip()} -> {new.strip()}")
+                with np.errstate(over="ignore"):
+                    total = total + np.asarray(v[:], dtype="<f8").view(np.uint64).sum(dtype=np.uint64)
+                tiles.append((f, v.getncattr("checksum").strip()))
 if n == 0:
     sys.exit("no Temp variable found in the MOM6 restart files")
+if tiles:
+    new = "%16X" % int(total)
+    for f, old in tiles:
+        with netCDF4.Dataset(f, "r+") as ds:
+            ds["Temp"].setncattr("checksum", new)
+    print(f"checksum attribute {tiles[0][1]} -> {new.strip()} in {len(tiles)} file(s)")

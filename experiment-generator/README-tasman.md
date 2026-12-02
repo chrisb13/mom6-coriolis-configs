@@ -33,6 +33,14 @@ Written with Claude Code (2026-12-02). Needs NCI Gadi (projects cj50, ik11, xp65
    python scripts/perturb_restart.py <archive>/tasman_ryf_4th/restart009 <dir>/tasman_ryf_4th-end1909-pert1 1 --ocean-only
    python scripts/perturb_restart.py <archive>/tasman_ryf_4th/restart009 <dir>/tasman_ryf_4th-end1909-pert2 2 --ocean-only
    ```
+   What this does, in plain terms: every ocean grid cell's temperature in the restart gets its own random change,
+   drawn from a normal distribution with mean 0 and standard deviation 10⁻⁶ °C (largest change about 5×10⁻⁶ °C).
+   Nothing else changes: not salinity, velocities, sea level, land, or the other components' restarts. The seed
+   (1 or 2) makes it repeatable: the same seed gives the same restart, bit for bit. To check a perturbed restart:
+   ```bash
+   python scripts/check_perturbation.py <archive>/tasman_ryf_4th/restart009 <dir>/tasman_ryf_4th-end1909-pert1
+   ```
+   It lists every file and variable that differs (expected: only `Temp`) and the size of the change.
    `--ocean-only` matters: ACCESS-OM3 restarts carry a checksum per field, which MOM6 checks over the processor
    tiles it keeps (all-land tiles are dropped by the mask table). The script rewrites `Temp`'s checksum; land must
    stay 0 for that checksum to be the one MOM6 computes.
