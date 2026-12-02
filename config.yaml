@@ -4,6 +4,14 @@
 # configuration is exactly that of MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 (ACCESS-Community-Hub/access-om3-experiments
 # @ 880ef40, unchanged through its Run 25). Project, laboratory, experiment name and restart are set per branch by the
 # sweep file (experiment-generator/om3_25km_ryf.yaml).
+# 1-month reproduction check (2026-12-02): restart from the run's own year-20 restart and run January 1920 with
+# ENSTRO, unchanged. Must match output019 of MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 bit for bit (ocean.stats,
+# January diagnostics); then that run's years 1920-1924 serve as the ENSTRO control for the branches.
+project: g40
+laboratory: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/lab
+experiment: om3_25km_ryf-check
+restart: /g/data/ik11/outputs/access-om3-025/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028/restart019
+jobname: om3_25km_check
 storage:
    gdata:
       - tm70
@@ -25,7 +33,7 @@ queue: normalsr
 ncpus: 2704
 jobfs: 10GB
 mem: 13000GB
-walltime: 8:00:00
+walltime: 1:00:00   # check run: one month
 
 model: access-om3
 exe: /g/data/vk83/prerelease/apps/spack/1.1/release/linux-x86_64_v4/access3-2026.03.002-mfvxyjbmqwzddrlc366cbhhjwplozclw/bin/access-om3-MOM6-CICE6
@@ -79,5 +87,5 @@ userscripts:
 
 qsub_flags: -W umask=027
 
-restart_freq: 1YS
+restart_freq: 1MS
 payu_minimum_version: 1.3.6
