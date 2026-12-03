@@ -5,13 +5,14 @@
 #   10th-energy  CORIOLIS_SCHEME = SADOURNY75_ENERGY, nothing else changed
 #   10th-noise1  ENSTRO from the end-1909 restart with Temp + N(0, 1e-6 degC) on ocean points, seed 1 (noise floor)
 #   10th-noise2  the same, seed 2
-# Every branch runs 1910-1913 (4 segments of 12 months).
+# Every branch runs 1910-1919 (10 segments of 12 months).
 # Before generating:
 #   1. RESTART_DIR below = <laboratory>/archive/tasman_ryf_10th/restart009  (the restart dated 1910-01-01)
 #   2. the two noise restarts:
 #        python scripts/perturb_restart.py RESTART_DIR PERT_DIR1 1 --ocean-only
 #        python scripts/perturb_restart.py RESTART_DIR PERT_DIR2 2 --ocean-only
-# Run:  qsub -P <project> -v YAML=$PWD/tasman_ryf_10th.yaml,NAME=coriolis_ryf_10th,NRUNS=4 pbs/gen_and_run.pbs
+# Run:  qsub -P <project> -v YAML=$PWD/tasman_ryf_10th.yaml,NAME=coriolis_ryf_10th,NRUNS=10 pbs/gen_and_run.pbs
+# (As run, every branch was run to 1913 first and then continued with `payu run -n 6`; same result as NRUNS=10.)
 # The generator sets jobname = repository_directory, so all four show as "coriolis_r" in qstat.
 # As run (2 Dec 2026): tasman/as-run/coriolis_ryf_10th.yaml (same branch contents; there the enstro branch was a
 # perturbation of an unrun "10th-control" branch, and paths were absolute).
