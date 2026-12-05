@@ -35,8 +35,9 @@ codespaces/run.sh gyre SADOURNY75_ENSTRO 30    # wind-driven gyre, 25 km, 30 day
 NP=2 codespaces/run.sh jet SADOURNY75_ENERGY 40  # two-layer jet, 10 km, 40 days (the page runs 400)
 ```
 
-Times on one core of a busy Gadi node, with a test build that had no optimisation: the toy 1 s, the gyre about
-15 s per model day, the jet about 40 s per model day. The Codespace build is optimised (`-O2`), so expect less.
+Times in this container on a GitHub runner (workflow run of 5 Dec 2026): building the container about 5 min, the
+toy under 1 s, the gyre about 6.5 s per model day (10 days in 65 s). The jet was only timed on Gadi with an
+unoptimised build (about 40 s per model day), so expect roughly 15 s per model day here.
 
 ## What happens
 
@@ -59,6 +60,9 @@ Tested (5 Dec 2026) with the same build script and gfortran 14 on Gadi:
   to every printed digit;
 * gyre, ENSTRO, 30 days: energy in `ocean.stats` equals the page's run (`gyre-enstro`, KH = 67200) to all 17 digits;
 * jet (10 km), ENERGY, 2 days: energy agrees with the page's run to 14 significant figures.
+
+The container itself (Ubuntu 24.04, gfortran 13, `-O2`) was checked by the workflow below: the toy's ENERGY and
+ENSTRO values are again identical to the page's.
 
 The workflow `.github/workflows/codespace-toys.yml` builds this container on a GitHub runner and runs the toy and a
 short gyre in it, whenever these files change.
