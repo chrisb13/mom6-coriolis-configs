@@ -1,0 +1,32 @@
+# Builds the Codespaces container (.devcontainer/) on a GitHub runner and runs the simple configurations in it,
+# so the "open in Codespaces" route is tested the same way a reader would use it.
+name: Codespace toys
+on:
+  push:
+    paths: [".devcontainer/**", "codespaces/**", ".github/workflows/codespace-toys.yml"]
+  workflow_dispatch:
+jobs:
+  toys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # all branches: the configurations live on their own branches
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            git config --global --add safe.directory '*'
+            codespaces/run.sh toy-8x8 SADOURNY75_ENERGY
+            codespaces/run.sh toy-8x8 SADOURNY75_ENSTRO
+            python3 codespaces/toy_check.py runs/toy-8x8-*
+            codespaces/run.sh gyre SADOURNY75_ENSTRO 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runs
+          path: |
+            runs/*/ocean.stats
+            runs/*/mom6.out
+            runs/*/quicklook.png

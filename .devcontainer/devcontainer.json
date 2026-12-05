@@ -1,0 +1,10 @@
+{
+  "name": "MOM6 Coriolis toys",
+  "build": { "dockerfile": "Dockerfile" },
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "git config --global --add safe.directory \"*\" && git fetch --quiet origin toy-8x8 gyre jet || true",
+  "customizations": {
+    "codespaces": { "openFiles": ["codespaces/README.md"] },
+    "vscode": { "extensions": ["ms-python.python", "fortran-lang.linter-gfortran"] }
+  }
+}

@@ -1,0 +1,64 @@
+# Run the simple Coriolis configurations in your browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/chrisb13/mom6-coriolis-configs/tree/codespaces?quickstart=1)
+
+The page **Coriolis in MOM6** (Decoding ACCESS-OM3) runs MOM6 on NCI Gadi. The three simplest configurations need
+no supercomputer, so they can also run in a GitHub Codespace: a Linux machine in the cloud with VS Code in your
+browser. The container (`.devcontainer/`) builds MOM6's ocean-only executable `mom6-solo` with gfortran from the
+same MOM6 commit as the Gadi release (ACCESS-NRI/MOM6 `d11a149`, FMS 2025.03).
+
+You need a GitHub account. A Codespace uses your account's free monthly allowance. Stop or delete it when you
+are done (github.com/codespaces).
+
+## Try it
+
+In the Codespace's terminal:
+
+```bash
+codespaces/run.sh toy-8x8 SADOURNY75_ENERGY     # multiply, then average
+codespaces/run.sh toy-8x8 SADOURNY75_ENSTRO     # average, then multiply
+python3 codespaces/toy_check.py runs/toy-8x8-*  # both, next to the page's numbers
+```
+
+The toy is an 8×8 ocean run for a single 1 s step. `toy_check.py` prints the Coriolis acceleration at the page's
+worked u-point (`CAu − gKEu` at I = 4, j = 4), next to the value from the Gadi run on the page. Multiply-then-average
+gives 100 (in 10⁻⁷ m s⁻²), which is just *f v*. Average-then-multiply gives about 102. The page's "Try it with MOM6's
+own numbers" section explains where the 2 % comes from.
+
+Any `CORIOLIS_SCHEME` works: `SADOURNY75_ENERGY`, `SADOURNY75_ENSTRO`, `ARAKAWA_HSU90`, `ARAKAWA_LAMB81`,
+`ARAKAWA_LAMB_BLEND`, `ROBUST_ENSTRO`, `WENOVI3RD_PV_ENSTRO`, `WENOVI5TH_PV_ENSTRO`, `WENOVI7TH_PV_ENSTRO`.
+
+Longer runs (each writes `runs/<name>/quicklook.png` of the last snapshot; open it from the file explorer):
+
+```bash
+codespaces/run.sh gyre SADOURNY75_ENSTRO 30    # wind-driven gyre, 25 km, 30 days (the page runs 180)
+NP=2 codespaces/run.sh jet SADOURNY75_ENERGY 40  # two-layer jet, 10 km, 40 days (the page runs 400)
+```
+
+Times on one core of a busy Gadi node, with a test build that had no optimisation: the toy 1 s, the gyre about
+15 s per model day, the jet about 40 s per model day. The Codespace build is optimised (`-O2`), so expect less.
+
+## What happens
+
+`run.sh` copies a configuration from its branch (`toy-8x8`, `gyre`, `jet`) into `runs/<name>-<scheme>/`. It makes
+the toy's two input files with `input/make_inputs.py` and writes the scheme (and run length) into `MOM_override`.
+Then it runs `mpirun mom6-solo`. Everything else is the branch's own `MOM_input`, the same file the page's runs used.
+Read the Coriolis code itself at `$MOM6_SRC/src/core/MOM_CoriolisAdv.F90`.
+
+The configurations on the other branches (Tasman Sea, global 25 km, ANU-TUB) need Gadi.
+
+## Differences from Gadi
+
+On Gadi the executable comes from the ACCESS-OM3 release, built with the Intel compiler and CMake. Here it is
+built with gfortran and MOM6's autoconf build, without the ACCESS coupling or biogeochemistry (not used by these
+configurations). Expect the same numbers to many digits, not bit for bit.
+
+Tested (5 Dec 2026) with the same build script and gfortran 14 on Gadi:
+
+* toy-8x8, all nine schemes: the Coriolis acceleration at the worked u-point is the same as the page's Gadi runs
+  to every printed digit;
+* gyre, ENSTRO, 30 days: energy in `ocean.stats` equals the page's run (`gyre-enstro`, KH = 67200) to all 17 digits;
+* jet (10 km), ENERGY, 2 days: energy agrees with the page's run to 14 significant figures.
+
+The workflow `.github/workflows/codespace-toys.yml` builds this container on a GitHub runner and runs the toy and a
+short gyre in it, whenever these files change.
