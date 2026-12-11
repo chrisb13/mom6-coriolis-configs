@@ -1,0 +1,36 @@
+#!/bin/bash
+# Generate the 25 km WENO5 + KE_UP3 branch from sweeps/om3_25km_weno5.yaml (11 Dec 2026, project ol01 -> normalsr), then for each branch in BRANCHES make a
+# git worktree and `payu run -n NRUNS`. 25km-control is not run (the original experiment is the ENSTRO control).
+# Usage (written with Claude Code, 2026-12-11): qsub -P tm70 -v NRUNS=5 -o logs/gen_and_run_weno5.log pbs/gen_and_run_weno5.pbs
+#   NORUN=1 generates only; SKIPGEN=1 reuses generated branches.
+#PBS -q copyq
+#PBS -l ncpus=1
+#PBS -l mem=4GB
+#PBS -l walltime=01:00:00
+#PBS -l storage=gdata/vk83+gdata/tm70+gdata/ik11
+#PBS -j oe
+set -e
+[ -n "$NRUNS" ] || { echo "need -v NRUNS=N"; exit 1; }
+T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km
+YAML=$T/sweeps/om3_25km_weno5.yaml
+NAME=om3_25km_weno5
+E=$T/scheme-runs
+BRANCHES=${BRANCHES:-"25km-weno5-up3"}
+module purge
+module use /g/data/vk83/modules
+module load payu/1.3.6_1
+cd $T/sweeps
+[ -n "$SKIPGEN" ] || experiment-generator -i "$YAML"
+[ -n "$NORUN" ] && { git -C "$E/$NAME" branch -v; exit 0; }
+git -C "$E/$NAME" checkout -q 25km-control   # generator leaves the repo on its last branch, which blocks a worktree for it
+for b in $BRANCHES; do
+  echo "== $b"
+  git -C "$E/$NAME" show-ref -q --verify "refs/heads/$b" || { echo "   no such branch"; exit 1; }
+  [ -d "$E/wt/$b/$NAME" ] && { echo "   worktree exists, assuming already submitted"; continue; }
+  git -C "$E/$NAME" worktree add "$E/wt/$b/$NAME" "$b"
+  cd "$E/wt/$b/$NAME"
+  grep -E '^(experiment|jobname|restart|project|queue):' config.yaml
+  grep '^CORIOLIS_SCHEME' MOM_input
+  payu run -n $NRUNS
+  cd - >/dev/null
+done

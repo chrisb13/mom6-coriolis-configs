@@ -1,0 +1,32 @@
+# AS RUN on Gadi (Claude Code, 2026-12-11): local configs repo, absolute paths, project ol01 (normalsr), laboratory set.
+# Global ACCESS-OM3 25 km, RYF (with WOMBATlite): one more Coriolis-scheme branch from year 20 of the same spun-up run as
+# om3_25km_ryf.yaml (25km-energy, 25km-noise1, 25km-noise2), so it is compared with the same ENSTRO control (the original
+# experiment's own 1920-1924) and the same two nudged copies.
+#   25km-weno5-up3  CORIOLIS_SCHEME = WENOVI5TH_PV_ENSTRO with KE_SCHEME = KE_UP3, the pairing MOM6 recommends for the
+#                   WENO Coriolis schemes ("KE_UP3 is recommended to be used along with the WENO Coriolis schemes";
+#                   Zhang et al. 2026, JAMES, doi:10.1029/2025MS005376). Everything else as OM3, including its horizontal
+#                   viscosity and BOUND_CORIOLIS = True: a second branch with reduced viscosity may follow.
+# Why: in the 1/4 deg Tasman runs WENO5 with OM3's KE_ARAKAWA lost 17-21 % of the kinetic energy; Zhang et al. find more
+# eddy energy with the recommended pairing. This tests that pairing globally against sea-level variability from satellites.
+# Base: config branch om3-25km-ryf (start_point d4d1616, as for om3_25km_ryf.yaml); restart019 dated 1920-01-01.
+# Runs 1920-1924 (5 segments of 1 year, about 3.5 h each on 2704 cores).
+# Run (generate, then run only 25km-weno5-up3, not 25km-control):
+#   qsub -P tm70 -v NRUNS=5 -o logs/gen_and_run_weno5.log pbs/gen_and_run_weno5.pbs
+model_type: access-om3
+repository_url: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/mom6-coriolis-configs
+start_point: "d4d1616"
+test_path: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/scheme-runs
+repository_directory: om3_25km_weno5
+control_branch_name: 25km-control
+
+Perturbation_Experiment:
+  weno5:
+    branches: [25km-weno5-up3]
+    MOM_input:
+      CORIOLIS_SCHEME: ['"WENOVI5TH_PV_ENSTRO"']
+      KE_SCHEME: ['"KE_UP3"']
+    config.yaml:
+      restart: [/g/data/ik11/outputs/access-om3-025/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028/restart019]
+      project: [ol01]
+      laboratory: [/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km/lab]
+      experiment: [om3_25km_ryf-weno5-up3]   # metadata is off in this config, so each branch names its own archive

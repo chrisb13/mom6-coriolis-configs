@@ -1,0 +1,31 @@
+# Global ACCESS-OM3 25 km, RYF (with WOMBATlite): one more Coriolis-scheme branch from year 20 of the same spun-up run as
+# om3_25km_ryf.yaml (25km-energy, 25km-noise1, 25km-noise2), so it is compared with the same ENSTRO control (the original
+# experiment's own 1920-1924) and the same two nudged copies.
+#   25km-weno5-up3  CORIOLIS_SCHEME = WENOVI5TH_PV_ENSTRO with KE_SCHEME = KE_UP3, the pairing MOM6 recommends for the
+#                   WENO Coriolis schemes ("KE_UP3 is recommended to be used along with the WENO Coriolis schemes";
+#                   Zhang et al. 2026, JAMES, doi:10.1029/2025MS005376). Everything else as OM3, including its horizontal
+#                   viscosity and BOUND_CORIOLIS = True: a second branch with reduced viscosity may follow.
+# Why: in the 1/4 deg Tasman runs WENO5 with OM3's KE_ARAKAWA lost 17-21 % of the kinetic energy; Zhang et al. find more
+# eddy energy with the recommended pairing. This tests that pairing globally against sea-level variability from satellites.
+# Base: config branch om3-25km-ryf (start_point d4d1616, as for om3_25km_ryf.yaml); RESTART_DIR = restart019 of
+# MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 (dated 1920-01-01), as in om3_25km_ryf.yaml.
+# Runs 1920-1924 (5 segments of 1 year, about 3.5 h each on 2704 cores).
+# Run (generate, then run only 25km-weno5-up3, not 25km-control):
+#   qsub -P <project> -v YAML=$PWD/om3_25km_weno5.yaml,NAME=om3_25km_weno5,NRUNS=5 pbs/gen_and_run.pbs
+# As run on Gadi: om3-25km/as-run/om3_25km_weno5.yaml (absolute paths, project ol01, laboratory set).
+model_type: access-om3
+repository_url: git@github.com:chrisb13/mom6-coriolis-configs.git
+start_point: "d4d1616"
+test_path: EDIT_ME   # a directory of your own
+repository_directory: om3_25km_weno5
+control_branch_name: 25km-control
+
+Perturbation_Experiment:
+  weno5:
+    branches: [25km-weno5-up3]
+    MOM_input:
+      CORIOLIS_SCHEME: ['"WENOVI5TH_PV_ENSTRO"']
+      KE_SCHEME: ['"KE_UP3"']
+    config.yaml:
+      restart: [RESTART_DIR]
+      experiment: [om3_25km_ryf-weno5-up3]   # metadata is off in this config, so each branch names its own archive
