@@ -1,7 +1,7 @@
 #!/bin/bash
-# Generate the 25 km WENO5 + KE_UP3 branch from sweeps/om3_25km_weno5.yaml (11 Dec 2026, project ol01 -> normalsr), then for each branch in BRANCHES make a
+# Generate the two 25 km WENO7V + KE_UP3 branches (OM3 viscosity; no horizontal viscosity) from sweeps/om3_25km_weno7v.yaml (11 Dec 2026, project ol01 -> normalsr), then for each branch in BRANCHES make a
 # git worktree and `payu run -n NRUNS`. 25km-control is not run (the original experiment is the ENSTRO control).
-# Usage (written with Claude Code, 2026-12-11): qsub -P tm70 -v NRUNS=5 -o logs/gen_and_run_weno5.log pbs/gen_and_run_weno5.pbs
+# Usage (written with Claude Code, 2026-12-11): qsub -P tm70 -v NRUNS=5 -o logs/gen_and_run_weno7v.log pbs/gen_and_run_weno7v.pbs
 #   NORUN=1 generates only; SKIPGEN=1 reuses generated branches.
 #PBS -q copyq
 #PBS -l ncpus=1
@@ -12,10 +12,10 @@
 set -e
 [ -n "$NRUNS" ] || { echo "need -v NRUNS=N"; exit 1; }
 T=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolis/om3-25km
-YAML=$T/sweeps/om3_25km_weno5.yaml
-NAME=om3_25km_weno5
+YAML=$T/sweeps/om3_25km_weno7v.yaml
+NAME=om3_25km_weno7v_b
 E=$T/scheme-runs
-BRANCHES=${BRANCHES:-"25km-weno5-up3"}
+BRANCHES=${BRANCHES:-"25km-weno7v-up3 25km-weno7v-up3-novisc"}
 module purge
 module use /g/data/vk83/modules
 module load payu/1.3.6_1

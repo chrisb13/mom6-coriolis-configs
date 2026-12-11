@@ -1,0 +1,55 @@
+# Global ACCESS-OM3 25 km, RYF (with WOMBATlite): two WENO branches from year 20 of the same spun-up run as
+# om3_25km_ryf.yaml (25km-energy, 25km-noise1, 25km-noise2), compared with the same ENSTRO control (the original
+# experiment's own 1920-1924) and the same two nudged copies.
+# The WENO set-up follows Zhang et al. (2026, JAMES 18(7), doi:10.1029/2025MS005376), who added the scheme to MOM6:
+#   - WENO7V: 7th-order WENO reconstruction of PV with the velocity-based smoothness indicator (their best variant;
+#     WENO3/5 were sensitivity tests, Appendix B) = CORIOLIS_SCHEME WENOVI7TH_PV_ENSTRO + WENO_VELOCITY_SMOOTH True
+#   - kinetic-energy gradient from a Koren-limited 3rd-order upwind reconstruction (their Table 1, Eq. A4)
+#     = KE_SCHEME KE_UP3 (KE_USE_LIMITER defaults to True)
+#   - no explicit horizontal viscosity in their WENO runs (Section 3.2.1)
+# Branches:
+#   25km-weno7v-up3          WENO7V + KE_UP3; OM3's horizontal viscosity unchanged (the scheme alone, in OM3's setting)
+#   25km-weno7v-up3-novisc   the same with explicit horizontal viscosity off, as in the paper: LAPLACIAN and BIHARMONIC
+#                            False (OM3: Laplacian KH_VEL_SCALE 0.01 m/s + KH_SIN_LAT 2000 m2/s, biharmonic Smagorinsky
+#                            0.06 + AH_VEL_SCALE 0.01 m/s) and MEKE_VISCOSITY_COEFF_KU 0 (MEKE's viscosity is added in
+#                            the Laplacian; set to 0 to make the intent explicit). GM/MEKE thickness diffusion, vertical
+#                            viscosity and bottom drag are unchanged.
+#                            FATAL_UNUSED_PARAMS False in this branch only, because OM3's viscosity coefficients stay in
+#                            MOM_input unread (MOM6 then warns instead of stopping).
+# Both keep BOUND_CORIOLIS = True as in OM3 (it clamps every scheme's Coriolis term, WENO included; the paper does not
+# mention it). Base: config branch om3-25km-ryf (start_point d4d1616); RESTART_DIR = restart019 of
+# MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 (dated 1920-01-01), as in om3_25km_ryf.yaml.
+# Runs 1920-1924 (5 segments of 1 year, about 3.5 h each on 2704 cores).
+# Run (generate, then run only the two WENO branches, not 25km-control):
+#   qsub -P <project> -v YAML=$PWD/om3_25km_weno7v.yaml,NAME=om3_25km_weno7v,NRUNS=5 pbs/gen_and_run.pbs
+# As run on Gadi: om3-25km/as-run/om3_25km_weno7v.yaml (absolute paths, project ol01, laboratory set).
+model_type: access-om3
+repository_url: git@github.com:chrisb13/mom6-coriolis-configs.git
+start_point: "d4d1616"
+test_path: EDIT_ME   # a directory of your own
+repository_directory: om3_25km_weno7v
+control_branch_name: 25km-control
+
+Perturbation_Experiment:
+  weno7v:
+    branches: [25km-weno7v-up3]
+    MOM_input:
+      CORIOLIS_SCHEME: ['"WENOVI7TH_PV_ENSTRO"']
+      WENO_VELOCITY_SMOOTH: [True]
+      KE_SCHEME: ['"KE_UP3"']
+    config.yaml:
+      restart: [RESTART_DIR]
+      experiment: [om3_25km_ryf-weno7v-up3]   # metadata is off in this config, so each branch names its own archive
+  weno7v_novisc:
+    branches: [25km-weno7v-up3-novisc]
+    MOM_input:
+      CORIOLIS_SCHEME: ['"WENOVI7TH_PV_ENSTRO"']
+      WENO_VELOCITY_SMOOTH: [True]
+      KE_SCHEME: ['"KE_UP3"']
+      LAPLACIAN: [False]
+      BIHARMONIC: [False]
+      MEKE_VISCOSITY_COEFF_KU: [0.0]
+      FATAL_UNUSED_PARAMS: [False]   # OM3 sets True; the Laplacian/biharmonic coefficients are now unread
+    config.yaml:
+      restart: [RESTART_DIR]
+      experiment: [om3_25km_ryf-weno7v-up3-novisc]
