@@ -68,6 +68,10 @@ manifest:
 mpi:
   flags:
   - --mca mpi_yield_when_idle true
+  # Cascade Lake, 2592 ranks: four 1-month tests died during ESMF regrid-weight set-up (DATM streams, mediator
+  # rof->ocn) with "munmap_chunk(): invalid pointer" in ompi_comm_free (or hung there). Use OpenMPI's own
+  # collectives, not the HCOLL/UCC plug-ins, which keep per-communicator state.
+  - --mca coll ^hcoll,ucc
 
 collate:
   restart: false
