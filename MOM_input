@@ -91,7 +91,8 @@ C_P = 3992.0                    !   [J kg-1 K-1] default = 3991.86795711963
                                 ! The heat capacity of sea water, approximated as a constant. This is only used
                                 ! if ENABLE_THERMODYNAMICS is true. The default value is from the TEOS-10
                                 ! definition of conservative temperature.
-NONBLOCKING_P_SURF_BUG = False  !   [Boolean] default = True
+! NONBLOCKING_P_SURF_BUG = False removed (om3-25km-ryf-movie, 2026-12-13): access-mom6 2026.05.002 (the AVX2 exe)
+! predates this parameter, and FATAL_UNUSED_PARAMS = True would stop the run. That code has the old behaviour.
                                 ! If true, recover a bug in which the non-blocking halo update of the surface
                                 ! pressure is not completed before the halo points of forces%p_surf are copied
                                 ! into tv%p_surf, so that those halo points hold the surface pressure from the
