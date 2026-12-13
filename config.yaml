@@ -18,8 +18,8 @@ storage:
 # MOM6 start-up code, which Cascade Lake lacks, so this uses the only AVX2 build of access3 2026.03.002 (q7omvnd:
 # access-mom6 2026.05.002, generic-tracers 2026.05.000, CICE6.6.3-2; same ESMF and openmpi/5.0.8). Answers differ.
 # 2592 cores = 54 nodes of 48 (two runs fit g40's 5184-core CLX bonus limit): the same 72x48 ocean mask table
-# (2430 ranks); cpl/ice 162 ranks; datm/drof 48 ranks on one node (with 258 ranks over 6 nodes, DATM's JRA regrid
-# crashed in MPI_Comm_free, then hung, in two 1-month tests).
+# (2430 ranks); ice 162 ranks; datm, drof and the mediator (cpl) 48 ranks on one node (spread over several nodes, their
+# ESMF regrid set-up crashed (heap corruption in ompi_comm_free) or hung in six 1-month tests).
 modules:
     use:
         - /g/data/vk83/modules

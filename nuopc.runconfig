@@ -31,7 +31,7 @@ PELAYOUT_attributes::
      atm_nthreads = 1
      atm_pestride = 1
      atm_rootpe = 0
-     cpl_ntasks = 162
+     cpl_ntasks = 48
      cpl_nthreads = 1
      cpl_pestride = 1
      cpl_rootpe = 0
