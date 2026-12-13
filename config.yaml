@@ -14,6 +14,10 @@ storage:
 # The run used module access-om3/pr264-25 (since removed from vk83/prerelease). Its executable is still in place and is
 # used directly (exe below; md5 6e71adc47946404bd687e8aada8e6364, as in the run's manifests/exe.yaml). Its libraries are
 # found through RPATH; openmpi/5.0.8 is the MPI it was built with.
+# om3-25km-ryf-movie (2026-12-13): Cascade Lake (`normal`) instead. That exe has GFNI/VBMI2/VPOPCNTDQ instructions in
+# MOM6 start-up code, which Cascade Lake lacks, so this uses the only AVX2 build of access3 2026.03.002 (q7omvnd:
+# access-mom6 2026.05.002, generic-tracers 2026.05.000, CICE6.6.3-2; same ESMF and openmpi/5.0.8). Answers differ.
+# 2688 cores = 56 nodes of 48: the same 72x48 ocean mask table (2430 ranks), atm/cpl/ice/rof 258 ranks (was 274).
 modules:
     use:
         - /g/data/vk83/modules
@@ -21,14 +25,14 @@ modules:
         - openmpi/5.0.8
         - model-tools/mppnccombine-fast/2026.10.000-1
 
-queue: normalsr
-ncpus: 2704
+queue: normal
+ncpus: 2688
 jobfs: 10GB
-mem: 13000GB
-walltime: 8:00:00
+mem: 10000GB
+walltime: 10:00:00
 
 model: access-om3
-exe: /g/data/vk83/prerelease/apps/spack/1.1/release/linux-x86_64_v4/access3-2026.03.002-mfvxyjbmqwzddrlc366cbhhjwplozclw/bin/access-om3-MOM6-CICE6
+exe: /g/data/vk83/prerelease/apps/spack/1.1/release/linux-x86_64_v3/access3-2026.03.002-q7omvnd552am44qdkvwifyiyt4gw3tfs/bin/access-om3-MOM6-CICE6
 input:
     - /g/data/tm70/aek156/make_om3_topo/kmt.nc
     - /g/data/vk83/configurations/inputs/access-om3/share/grids/global.25km/2026.06.11/ocean_hgrid.nc
@@ -69,7 +73,7 @@ collate:
   walltime: 6:00:00
   mem: 30GB
   ncpus: 4
-  queue: normalsr
+  queue: normal
   exe: mppnccombine-fast
 
 userscripts:
