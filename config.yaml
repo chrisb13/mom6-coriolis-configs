@@ -17,7 +17,9 @@ storage:
 # om3-25km-ryf-movie (2026-12-13): Cascade Lake (`normal`) instead. That exe has GFNI/VBMI2/VPOPCNTDQ instructions in
 # MOM6 start-up code, which Cascade Lake lacks, so this uses the only AVX2 build of access3 2026.03.002 (q7omvnd:
 # access-mom6 2026.05.002, generic-tracers 2026.05.000, CICE6.6.3-2; same ESMF and openmpi/5.0.8). Answers differ.
-# 2688 cores = 56 nodes of 48: the same 72x48 ocean mask table (2430 ranks), atm/cpl/ice/rof 258 ranks (was 274).
+# 2592 cores = 54 nodes of 48 (two runs fit g40's 5184-core CLX bonus limit): the same 72x48 ocean mask table
+# (2430 ranks); cpl/ice 162 ranks; datm/drof 48 ranks on one node (with 258 ranks over 6 nodes, DATM's JRA regrid
+# crashed in MPI_Comm_free, then hung, in two 1-month tests).
 modules:
     use:
         - /g/data/vk83/modules
@@ -26,9 +28,9 @@ modules:
         - model-tools/mppnccombine-fast/2026.10.000-1
 
 queue: normal
-ncpus: 2688
+ncpus: 2592
 jobfs: 10GB
-mem: 10000GB
+mem: 9800GB
 walltime: 10:00:00
 
 model: access-om3
