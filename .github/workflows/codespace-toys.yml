@@ -22,6 +22,7 @@ jobs:
             codespaces/run.sh toy-8x8 SADOURNY75_ENSTRO
             python3 codespaces/toy_check.py runs/toy-8x8-*
             codespaces/run.sh gyre SADOURNY75_ENSTRO 10
+            codespaces/spin.sh 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -30,3 +31,4 @@ jobs:
             runs/*/ocean.stats
             runs/*/mom6.out
             runs/*/quicklook.png
+            runs/spin.png

@@ -39,6 +39,23 @@ Times in this container on a GitHub runner (workflow run of 5 Dec 2026): buildin
 toy under 1 s, the gyre about 6.5 s per model day (10 days in 65 s). The jet was only timed on Gadi with an
 unoptimised build (about 40 s per model day), so expect roughly 15 s per model day here.
 
+## What if the Earth spun the other way? (film: "Why the spin matters")
+
+The Decoding MOM6 film *Why the spin matters* runs MOM6's double gyre (branch `double-gyre`: 44 × 40 cells, two
+layers, 30°N–50°N) three times, changing only the planet's spin `OMEGA`:
+
+```bash
+codespaces/spin.sh        # our spin, spinning backwards, almost no spin: 1 model year each, then runs/spin.png
+codespaces/spin.sh 5      # 5 years each (the film ran 30)
+OMEGA=-7.2921e-5 codespaces/run.sh double-gyre SADOURNY75_ENERGY 365   # one run, any spin you like
+```
+
+What to look for in `runs/spin.png`: with our spin the fast boundary current hugs the western side; spin the Earth
+backwards and it moves to the eastern side; with almost no spin (1/1000 of ours; exactly zero breaks parts of the
+model) there is no boundary current at all, and the gyres are about ten times stronger, held back only by friction.
+Year 1 already shows it. On Gadi (4 cores) all three years took 1.6 min with the release's `mom6-solo`; expect a few
+minutes on a 2-core Codespace.
+
 ## What happens
 
 `run.sh` copies a configuration from its branch (`toy-8x8`, `gyre`, `jet`) into `runs/<name>-<scheme>/`. It makes
