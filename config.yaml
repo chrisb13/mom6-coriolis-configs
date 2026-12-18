@@ -1,0 +1,17 @@
+# Payu configuration: MOM6 double gyre (MOM6-examples ocean_only/double_gyre): 44 x 40 cells, 2 layers, 30 years.
+# The film 'Why the spin matters' (Decoding MOM6) runs it three times: OMEGA as normal, reversed, and 1/1000.
+model: mom6
+exe: /g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo
+queue: normalsr
+# project: <your NCI project>   # defaults to $PROJECT
+ncpus: 4
+mem: 16GB
+walltime: 1:00:00
+jobname: cor-dgyre
+storage:
+  gdata:
+    - vk83
+modules:
+  load:
+    - openmpi/4.1.7
+runlog: true

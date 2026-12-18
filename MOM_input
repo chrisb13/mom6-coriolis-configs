@@ -46,6 +46,10 @@ INPUTDIR = "INPUT"              ! default = "."
                                 ! The directory in which input files are found.
 
 ! === module MOM_grid_init ===
+OMEGA = 7.2921E-05              !   [s-1] default = 7.2921E-05
+                                ! The rotation rate of the Earth. Set explicitly (= the default, as run) because
+                                ! this is the one number the film's experiments change: -7.2921E-05 (spinning
+                                ! backwards) and 7.2921E-08 (almost no spin, 1/1000 of the Earth's).
 GRID_CONFIG = "spherical"       !
                                 ! A character string that determines the method for defining the horizontal
                                 ! grid.  Current options are:
@@ -171,6 +175,8 @@ ETA_TOLERANCE = 1.0E-12         !   [m] default = 1.0E-10
                                 ! 10^-15*MAXIMUM_DEPTH.
 
 ! === module MOM_CoriolisAdv ===
+CORIOLIS_SCHEME = "SADOURNY75_ENERGY" ! default = "SADOURNY75_ENERGY"
+                                ! Set explicitly (= the default, as run) so that it can be overridden.
 BOUND_CORIOLIS = True           !   [Boolean] default = False
                                 ! If true, the Coriolis terms at u-points are bounded by the four estimates of
                                 ! (f+rv)v from the four neighboring v-points, and similarly at v-points.  This
@@ -294,7 +300,7 @@ WIND_CONFIG = "2gyre"           ! default = "zero"
 DT_FORCING = 2400.0             !   [s] default = 1200.0
                                 ! The time step for changing forcing, coupling with other components, or
                                 ! potentially writing certain diagnostics. The default value is given by DT.
-DAYMAX = 10.0                   !   [days]
+DAYMAX = 10950.0                !   [days]  (30 years; as run, where it was set in MOM_override)
                                 ! The final time of the whole simulation, in units of TIMEUNIT seconds.  This
                                 ! also sets the potential end time of the present run segment if the end time is
                                 ! not set via ocean_solo_nml in input.nml.

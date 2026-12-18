@@ -1,2 +1,1 @@
-! double-gyre rotation test (Claude Code, 2026-12-15)
-#override DAYMAX = 10950.0
+! Intentionally empty: all settings are in MOM_input (edited by the Experiment Generator).
