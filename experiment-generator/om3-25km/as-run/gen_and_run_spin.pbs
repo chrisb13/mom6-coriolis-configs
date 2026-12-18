@@ -1,0 +1,38 @@
+#!/bin/bash
+# Generate the reversed-f 25 km branches from sweeps/om3_25km_revf.yaml, then for each branch in BRANCHES make a git
+# worktree and `payu run -n NRUNS` (payu submits the model job to `normal` on g40). copyq: payu needs internet, and payu
+# hangs in the Claude analysis shell.
+# Usage (written with Claude Code, 2026-12-13), from the launch dir:
+#   qsub -P g40 -v NORUN=1 -o logs/gen_revf_norun.log pbs/gen_and_run_revf.pbs                 # generate only
+#   qsub -P g40 -v SKIPGEN=1,NRUNS=1,BRANCHES=25km-revf-test -o logs/run_revf_test.log pbs/gen_and_run_revf.pbs
+#   qsub -P g40 -v SKIPGEN=1,NRUNS=5,BRANCHES=25km-revf -o logs/run_revf.log pbs/gen_and_run_revf.pbs
+#PBS -q copyq
+#PBS -l ncpus=1
+#PBS -l mem=4GB
+#PBS -l walltime=01:00:00
+#PBS -l storage=gdata/vk83+gdata/tm70+gdata/ik11
+#PBS -j oe
+set -e
+L=/g/data/tm70/cyb561/repos/claude/decodingmom6-coriolisintrovid
+YAML=$L/sweeps/om3_25km_revf.yaml
+NAME=om3_25km_revf_f
+E=$L/runs/gen
+module purge
+module use /g/data/vk83/modules
+module load payu/1.3.6_1
+cd $L/sweeps
+[ -n "$SKIPGEN" ] || experiment-generator -i "$YAML"
+[ -n "$NORUN" ] && { git -C "$E/$NAME" branch -v; exit 0; }
+[ -n "$NRUNS" ] && [ -n "$BRANCHES" ] || { echo "need -v NRUNS=N,BRANCHES=..."; exit 1; }
+git -C "$E/$NAME" checkout -q 25km-control   # the generator leaves the repo on its last branch, which blocks a worktree
+for b in $BRANCHES; do
+  echo "== $b"
+  git -C "$E/$NAME" show-ref -q --verify "refs/heads/$b" || { echo "   no such branch"; exit 1; }
+  [ -d "$E/wt/$b/$NAME" ] || git -C "$E/$NAME" worktree add "$E/wt/$b/$NAME" "$b"
+  cd "$E/wt/$b/$NAME"
+  grep -E '^(experiment|jobname|restart|project|queue|ncpus|exe):' config.yaml
+  grep -E '^(OMEGA|USE_generic_tracer)' MOM_input
+  [ -z "$SWEEP" ] || payu sweep   # SWEEP=1: clear the work dir of a failed run first
+  payu run -n $NRUNS
+  cd - >/dev/null
+done

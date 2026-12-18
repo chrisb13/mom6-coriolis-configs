@@ -1,0 +1,34 @@
+# Global ACCESS-OM3 25 km, RYF: the planet's spin changed in the ocean (film "Why the spin matters", Decoding MOM6 part 0).
+# Same spun-up ocean as MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 (its restart014, dated 1915-01-01); that run's own
+# 1915-1924 (output015-output024) is the control. Each member changes OMEGA and switches the sea ice's Coriolis off:
+#   25km-revf    OMEGA = -7.2921E-05 s-1: f = 2 Omega sin(lat) and beta change sign everywhere in MOM6
+#   25km-norot   OMEGA =  7.2921E-08 (1/1000): effectively no rotation. Not exactly 0: with f = beta = 0, OM3's
+#                resolution scaling and MEKE's Rhines scale divide by zero
+# Not "one change per member" (see AGENTS.md), on purpose:
+#   ice_in coriolis = 'zero'   CICE takes its rotation from a compile-time constant; this at least stops the ice turning
+#                              the old way. The atmosphere (JRA55-do RYF forcing) is unchanged: winds still blow as on Earth
+#   BAD_VAL_SST_MIN -4.0       norot only: added after it stopped in 1916 on SST -3.001 C in a salty (53) Laptev Sea cell
+# Base: branch om3-25km-ryf-movie @ ff65504 = om3-25km-ryf (d4d1616) + 7 commits: movie diagnostics, WOMBATlite off,
+# Cascade Lake AVX2 executable (changes answers vs the control's Sapphire Rapids run), 2592 cores, MPI settings.
+# The restart is on NCI project ik11. Run 10 years (as in the film: 1915-1924, ~6.5 h and ~34 kSU per model year):
+#   qsub -P <project> -v YAML=$PWD/om3_25km_spin.yaml,NAME=om3_25km_spin,NRUNS=10 pbs/gen_and_run.pbs
+# As run on Gadi: om3-25km/as-run/om3_25km_spin.yaml + gen_and_run_spin.pbs (absolute paths, project g40, tests included).
+model_type: access-om3
+repository_url: git@github.com:chrisb13/mom6-coriolis-configs.git
+start_point: "ff65504"
+test_path: EDIT_ME   # a directory of your own
+repository_directory: om3_25km_spin
+control_branch_name: 25km-control
+
+Perturbation_Experiment:
+  spin:
+    branches: [25km-revf, 25km-norot]
+    MOM_input:
+      OMEGA: [-7.2921E-05, 7.2921E-08]
+      BAD_VAL_SST_MIN: [-3.0, -4.0]
+    ice_in:
+      dynamics_nml:
+        coriolis: "'zero'"   # a scalar, Fortran quotes included: the generator writes namelist values verbatim
+    config.yaml:
+      restart: /g/data/ik11/outputs/access-om3-025/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028/restart014
+      experiment: [om3_25km_ryf-revf, om3_25km_ryf-norot]   # metadata is off in this config, so each branch names its archive

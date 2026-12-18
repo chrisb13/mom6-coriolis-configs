@@ -1,0 +1,73 @@
+# AS RUN on Gadi (Claude Code, 2026-12-13): local configs clone, absolute paths, project g40 (bonus), queue normal.
+# Global ACCESS-OM3 25 km, RYF: "why Coriolis matters" primer runs for the Coriolis video. The same spun-up ocean as
+# MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028 (output on /g/data/ik11/outputs/access-om3-025/), with the planet's
+# rotation changed in the ocean model. Each member changes only OMEGA (MOM_input) and switches sea-ice Coriolis off:
+#   reversed f   OMEGA = -7.2921e-5 s-1: f = 2 Omega sin(lat) and beta change sign everywhere in MOM6. Every MOM6
+#                module reads the same OMEGA. The only path that would misbehave with Omega < 0 (the EQD/ML ePBL velocity
+#                scale) is off in OM3. Elsewhere |f|, Omega^2 or a tiny ustar floor are used.
+#   no rotation  OMEGA = 7.2921e-8 s-1 (Earth / 1000: one turn every 2.7 years, inertial period > 1 year), effectively
+#                non-rotating. Not exactly 0: with f = beta = 0, OM3's resolution scaling (Rd/dx = cg/sqrt(f^2 dx^2 +
+#                cg beta dx^2)) and MEKE's Rhines scale divide by zero. Also ROTATION = "betaplane" with F_0 = BETA = 0
+#                was rejected for that reason.
+# CICE takes its rotation from a compile-time constant (SHR_CONST_OMEGA), so it can't be changed without a rebuild.
+# coriolis = 'zero' (ice_in dynamics_nml) at least stops the ice turning the old way.
+# Base: config branch om3-25km-ryf-movie @ ff65504 = om3-25km-ryf (d4d1616) plus seven commits:
+#   4abdf79 diag_table cut to the movie fields (static, daily scalars, daily tos/speed/sos/mlotst/conSST/tob, monthly
+#           zos/umo_2d/vmo_2d/tauuo/tauvo; the generator can't edit diag_table)
+#   72bb51b WOMBATlite off
+#   14bcade Cascade Lake: AVX2 exe access3-2026.03.002-q7omvnd, queue normal (changes answers)
+#   763de82 NONBLOCKING_P_SURF_BUG removed: unknown to that exe's MOM6 (2026.05.002), FATAL with FATAL_UNUSED_PARAMS
+#   4696c27 2592 cores (54 nodes; two runs fit g40's 5184-core CLX bonus limit), DATM/DROF on one node (48 ranks)
+#   611dd79 mpirun --mca coll ^hcoll,ucc (start-up crashes in ompi_comm_free on CLX; did not fix them)
+#   ff65504 mediator (cpl) on one node too: 48 ranks
+# Start: restart014 (dated 1915-01-01 = last restart, restart024, minus 10 years). Control = that run's own 1915-1919
+# (output015-output019), which has the same daily fields. 25km-control (the base, unchanged OMEGA) is generated but not
+# run. It could be run as a bit-comparable control on the same exe if ever needed.
+# Branches:
+#   25km-revf-test, 25km-norot-test   January 1915 only, 1 h walltime (start-up and speed checks)
+#   25km-revf, 25km-norot             1915-1919, 5 segments of 1 year (10 h walltime each)
+# Run (from the launch dir):
+#   qsub -P g40 -v NORUN=1 -o logs/gen_norun.log pbs/gen_and_run_revf.pbs
+#   qsub -P g40 -v SKIPGEN=1,NRUNS=1,BRANCHES="25km-revf-test 25km-norot-test" -o logs/run_tests.log pbs/gen_and_run_revf.pbs
+#   qsub -P g40 -v SKIPGEN=1,NRUNS=5,BRANCHES="25km-revf 25km-norot" -o logs/run_5yr.log pbs/gen_and_run_revf.pbs
+model_type: access-om3
+repository_url: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolisintrovid/runs/rev25
+start_point: "ff65504"
+test_path: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolisintrovid/runs/gen
+repository_directory: om3_25km_revf_f   # _f: + mediator on one node (ff65504); _c, _d, _e died in ESMF regrid set-up
+control_branch_name: 25km-control
+
+Perturbation_Experiment:
+  tests:
+    branches: [25km-revf-test, 25km-norot-test]
+    MOM_input:
+      OMEGA: [-7.2921E-05, 7.2921E-08]
+    ice_in:
+      dynamics_nml:
+        coriolis: "'zero'"   # a scalar, Fortran quotes included: the generator writes namelist values verbatim
+    nuopc.runconfig:
+      CLOCK_attributes:
+        stop_option: nmonths      # one month; monthly restarts so payu's archive step finds rpointer files
+        restart_option: nmonths
+    config.yaml:
+      walltime: "1:00:00"
+      restart_freq: 1MS
+      restart: /g/data/ik11/outputs/access-om3-025/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028/restart014
+      project: g40
+      laboratory: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolisintrovid/lab
+      experiment: [om3_25km_ryf-revf-test, om3_25km_ryf-norot-test]   # metadata is off, so each branch names its archive
+  runs:
+    branches: [25km-revf, 25km-norot]
+    MOM_input:
+      OMEGA: [-7.2921E-05, 7.2921E-08]
+      # Added 2026-12-14 after the no-rotation run stopped in 1916 on SST -3.001 C at a 10 m deep, SSS 53
+      # Laptev Sea cell (freezing point there about -2.9 C). Committed by hand on 25km-norot as 698e26d.
+      BAD_VAL_SST_MIN: [-3.0, -4.0]
+    ice_in:
+      dynamics_nml:
+        coriolis: "'zero'"
+    config.yaml:
+      restart: /g/data/ik11/outputs/access-om3-025/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028/restart014
+      project: g40
+      laboratory: /g/data/tm70/cyb561/repos/claude/decodingmom6-coriolisintrovid/lab
+      experiment: [om3_25km_ryf-revf, om3_25km_ryf-norot]

@@ -1,0 +1,20 @@
+# MOM6 double gyre, three spins (film "Why the spin matters", Decoding MOM6 part 0). Only OMEGA changes:
+#   dgyre-control  OMEGA =  7.2921E-05 s-1 (the start point unchanged)
+#   dgyre-revf     OMEGA = -7.2921E-05: the planet spins backwards; f and beta change sign; the boundary current moves east
+#   dgyre-norot    OMEGA =  7.2921E-08 (1/1000): effectively no rotation; no boundary current, friction-held gyre
+# Base: branch double-gyre @ 03eadc2 (MOM6-examples ocean_only/double_gyre, 30 years; settings in MOM_input).
+# The film's runs (15 Dec 2026) set OMEGA in MOM_override of the as-run commit 813423c: same answers.
+# Each run is ~12 min and ~1.6 SU on 4 cores (normalsr). In a browser instead: codespaces/spin.sh (branch codespaces).
+#   qsub -P <project> -v YAML=$PWD/double_gyre_spin.yaml,NAME=dgyre,NRUNS=1 pbs/gen_and_run.pbs
+model_type: mom6
+repository_url: git@github.com:chrisb13/mom6-coriolis-configs.git
+start_point: "03eadc2"
+test_path: EDIT_ME   # a directory of your own, e.g. /g/data/<project>/$USER/coriolis-experiments
+repository_directory: coriolis_dgyre_spin
+control_branch_name: dgyre-control
+
+Perturbation_Experiment:
+  spin:
+    branches: [dgyre-revf, dgyre-norot]
+    MOM_input:
+      OMEGA: [-7.2921E-05, 7.2921E-08]
